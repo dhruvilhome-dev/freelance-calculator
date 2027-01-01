@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthorBio from "../../../components/AuthorBio";
 
 export const metadata: Metadata = {
-  title: "Home Office Deduction Rules for Freelancers: IRC §280A Complete Guide (2025–2026)",
+  title: "Home Office Deduction Rules for Freelancers: IRC §280A Complete Guide (2026 & 2027)",
   description: "Everything freelancers need to know about the IRS home office deduction — the regular and exclusive use test, simplified vs actual expense method, and how to claim it on Schedule C.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/guides/home-office-deduction-rules",
@@ -24,10 +24,10 @@ export default function HomeOfficeDeductionGuidePage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-05-15T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -90,7 +90,7 @@ export default function HomeOfficeDeductionGuidePage() {
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS Publication 587 &amp; Form 8829</span>
             <span>&bull;</span>
@@ -194,11 +194,12 @@ export default function HomeOfficeDeductionGuidePage() {
               <p>• Annual Apartment Rent ($2,600/mo): $31,200</p>
               <p>• Annual Electric, Gas &amp; Utilities ($250/mo): $3,000</p>
               <p>• Renters Insurance: $300</p>
-              <p>• High-Speed Internet ($100/mo × 70% business split): $840</p>
-              <p>• Total Indirect Housing Overhead: $35,340</p>
+              <p>• Total Indirect Housing Pool (Form 8829): $34,500</p>
               <p>• Business Percentage (240 / 1,200): 20%</p>
-              <p>• Deduction: $35,340 × 20% = <strong className="text-emerald-400 font-bold">$7,068 Total Annual Deduction</strong></p>
-              <p className="text-emerald-300 font-bold mt-2">Difference: Actual method delivers $5,868 in extra tax deductions (saving ~$2,200+ in real cash taxes!)</p>
+              <p>• Home Office Deduction (Form 8829): $34,500 × 20% = <strong className="text-emerald-400 font-bold">$6,900</strong></p>
+              <p>• High-Speed Internet ($100/mo × 70% business split, direct on Schedule C): <strong className="text-cyan-300">$840</strong></p>
+              <p>• Combined Total Deductions: $6,900 + $840 = <strong className="text-emerald-400 font-bold">$7,740</strong></p>
+              <p className="text-emerald-300 font-bold mt-2">Difference vs. Simplified ($1,200): +$6,540 in extra deductions (saving ~$2,160+ at a ~33% combined SE + federal + state marginal rate)</p>
             </div>
           </section>
 
@@ -215,7 +216,7 @@ export default function HomeOfficeDeductionGuidePage() {
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
+            lastUpdated="2026 & 2027 Tax Years"
             irsCitations="IRS IRC §280A, Rev. Proc. 2013-13 & Form 8829"
           />
 

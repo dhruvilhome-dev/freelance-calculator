@@ -3,8 +3,8 @@ import Link from "next/link";
 import AuthorBio from "../../../components/AuthorBio";
 
 export const metadata: Metadata = {
-  title: "Self-Employed Retirement Plans: SEP-IRA, Solo 401(k) & SIMPLE IRA Guide (2025–2026)",
-  description: "Compare SEP-IRA, Solo 401(k), and SIMPLE IRA retirement plan options for freelancers and 1099 contractors — contribution limits, tax deductions, and setup requirements for 2025–2026.",
+  title: "Self-Employed Retirement Plans: SEP-IRA, Solo 401(k) & SIMPLE IRA Guide (2026 & 2027)",
+  description: "Compare SEP-IRA, Solo 401(k), and SIMPLE IRA retirement plan options for freelancers and 1099 contractors — official 2026 & 2027 contribution limits, tax deductions, and setup rules.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/guides/self-employed-retirement-plans",
   },
@@ -24,10 +24,10 @@ export default function SelfEmployedRetirementPlansPage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-04-01T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -85,12 +85,12 @@ export default function SelfEmployedRetirementPlansPage() {
             <span>Retirement Planning &amp; Wealth Building</span>
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Self-Employed Retirement Plans: SEP-IRA, Solo 401(k) &amp; SIMPLE IRA (2025–2026 Guide)
+            Self-Employed Retirement Plans: SEP-IRA, Solo 401(k) &amp; SIMPLE IRA (2026 &amp; 2027 Guide)
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS IRC §401 &amp; §408 Compliance</span>
             <span>&bull;</span>
@@ -108,7 +108,7 @@ export default function SelfEmployedRetirementPlansPage() {
               When working in traditional corporate employment, saving for retirement is largely passive: employers sponsor 401(k) programs, provide dollar-for-dollar matching contributions, and automatically deduct funds from bi-weekly paystubs. For 1099 contractors, consultants, and solo practitioners, the absence of an employer match initially feels like a drawback.
             </p>
             <p>
-              However, the Internal Revenue Code actually grants self-employed individuals access to significantly higher retirement contribution limits than standard employees. By utilizing specialized vehicles like the <strong>Solo 401(k)</strong>, <strong>Simplified Employee Pension (SEP-IRA)</strong>, or <strong>Savings Incentive Match Plan for Employees (SIMPLE IRA)</strong>, a solo business owner can shelter up to <strong>$70,000 in pre-tax income for the 2025–2026 tax years</strong> ($77,500 if age 50 or older), cutting tens of thousands of dollars off their current-year income tax liabilities.
+              However, the Internal Revenue Code actually grants self-employed individuals access to significantly higher retirement contribution limits than standard employees. By utilizing specialized vehicles like the <strong>Solo 401(k)</strong>, <strong>Simplified Employee Pension (SEP-IRA)</strong>, or <strong>Savings Incentive Match Plan for Employees (SIMPLE IRA)</strong>, a solo business owner can shelter up to <strong>$72,000 in 2026</strong> or <strong>$75,000 in 2027</strong> (excl. age 50+ catch-up contributions), cutting tens of thousands of dollars off current-year income tax liabilities.
             </p>
           </section>
 
@@ -125,18 +125,18 @@ export default function SelfEmployedRetirementPlansPage() {
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
                 <span className="font-bold text-white text-xs block">Employee Elective Deferral</span>
                 <p className="mt-1 text-xs text-slate-400">
-                  You can contribute 100% of your earned compensation up to <strong>$23,500</strong> for 2025–2026 ($31,000 if age 50+ with the $7,500 catch-up provision). This can be designated as Traditional (pre-tax) or Roth (post-tax).
+                  You can contribute 100% of your earned compensation up to <strong>$24,500 (2026)</strong> or <strong>$25,500 (2027)</strong>. Age 50+ catch-up adds <strong>$8,000 (2026)</strong> / <strong>$8,500 (2027)</strong>; ages 60–63 super catch-up adds <strong>$11,250 (2026)</strong> / <strong>$11,750 (2027)</strong>.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
                 <span className="font-bold text-white text-xs block">Employer Profit Sharing</span>
                 <p className="mt-1 text-xs text-slate-400">
-                  In your role as the business entity, you can contribute up to <strong>20% of net self-employment earnings</strong> (or 25% of W-2 salary if taxed as an S-Corp), up to an aggregate total limit of <strong>$70,000</strong>.
+                  In your role as the business entity, you can contribute up to <strong>20% of net self-employment earnings</strong> (or 25% of W-2 salary if taxed as an S-Corp), up to an aggregate total limit of <strong>$72,000 (2026)</strong> / <strong>$75,000 (2027)</strong>.
                 </p>
               </div>
             </div>
             <p className="text-xs text-slate-400">
-              <strong>Key Advantage:</strong> Because you contribute from both the employee and employer side, high savings rates are achievable even at lower net income tiers. Furthermore, Solo 401(k)s allow plan participant loans (borrowing up to 50% of account balance, up to $50,000) and backdoor Roth conversions without triggering the pro-rata rule on existing Traditional IRAs.
+              <strong>Compensation Cap &amp; S-Corp Note:</strong> Eligible compensation for employer profit-sharing is capped under IRC §401(a)(17) at <strong>$360,000 (2026)</strong> / <strong>$375,000 (2027)</strong>. Under SECURE 2.0, catch-up contributions for S-Corp owners whose prior-year FICA wages exceeded <strong>$150,000 (2026)</strong> / <strong>$155,000 (2027)</strong> must be designated as Roth. Solo 401(k)s also allow plan loans (up to 50% of balance, max $50,000) and avoid the IRA pro-rata trap.
             </p>
           </section>
 
@@ -150,8 +150,8 @@ export default function SelfEmployedRetirementPlansPage() {
               A SEP-IRA is an employer-funded retirement plan that allows business owners to deposit pre-tax dollars directly into a traditional IRA established for themselves and eligible employees.
             </p>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5">
-              <li><strong>Contribution Ceiling:</strong> Up to 25% of net adjusted business profit (effectively 20% of net Schedule C profit after SE tax deduction), capped at $70,000 for 2025–2026.</li>
-              <li><strong>Zero Employee Deferral:</strong> Unlike a 401(k), there is no flat $23,500 employee deferral tier. Contributions are purely employer profit-sharing.</li>
+              <li><strong>Contribution Ceiling:</strong> Up to 25% of net adjusted business profit (effectively 20% of net Schedule C profit after SE tax deduction), capped at <strong>$72,000 (2026)</strong> / <strong>$75,000 (2027)</strong>.</li>
+              <li><strong>Zero Employee Deferral:</strong> Unlike a 401(k), there is no flat employee deferral tier. Contributions are purely employer profit-sharing.</li>
               <li><strong>Setup Deadline:</strong> Extremely flexible — you can open and fund a SEP-IRA all the way up to your tax filing deadline, including extensions (e.g., October 15).</li>
               <li><strong>Minimal Paperwork:</strong> No annual IRS Form 5500-EZ filings required, regardless of account asset balance.</li>
             </ul>
@@ -170,7 +170,7 @@ export default function SelfEmployedRetirementPlansPage() {
               The SIMPLE IRA is tailored for small businesses with up to 100 employees that want an inexpensive, straightforward alternative to a full corporate 401(k).
             </p>
             <div className="space-y-2 text-xs sm:text-sm text-slate-300">
-              <p><strong>Employee Deferral Limit:</strong> $16,500 in 2025–2026 ($20,000 for age 50+ catch-up, or $21,750 for ages 60–63 under SECURE 2.0 Act enhanced catch-up provisions).</p>
+              <p><strong>Employee Deferral Limit:</strong> <strong>$17,000 (2026)</strong> / <strong>$17,500 (2027)</strong> (boosted limit for eligible small employers: <strong>$18,100 in 2026</strong> / <strong>$19,100 in 2027</strong>). Catch-up: <strong>$4,000</strong> standard (<strong>$3,850</strong> small-plan/higher-limit), or <strong>$5,250</strong> for ages 60–63 under SECURE 2.0.</p>
               <p><strong>Employer Requirement:</strong> The business must provide either a dollar-for-dollar matching contribution up to 3% of compensation, or a 2% non-elective contribution to all eligible employees regardless of their participation.</p>
               <p><strong>Withdrawal Penalty:</strong> Early distributions taken within the first 2 years of plan participation trigger a punitive 25% IRS penalty instead of the standard 10% penalty.</p>
             </div>
@@ -178,13 +178,13 @@ export default function SelfEmployedRetirementPlansPage() {
 
           {/* Comparison Matrix */}
           <section className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-8 space-y-6">
-            <h3 className="text-lg font-bold text-white">Retirement Plan Comparison Matrix (2025–2026)</h3>
+            <h3 className="text-lg font-bold text-white">Retirement Plan Comparison Matrix (2026 &amp; 2027)</h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-cyan-500/20 bg-slate-950/60 p-5 space-y-3">
                 <span className="text-sm font-bold text-cyan-300 block">Solo 401(k)</span>
                 <div className="text-xs space-y-1.5 text-slate-300">
-                  <p><strong>Max Cap:</strong> $70,000 ($77,500 for 50+)</p>
-                  <p><strong>Employee Deferral:</strong> $23,500</p>
+                  <p><strong>Max Cap:</strong> $72,000 (2026) / $75,000 (2027)</p>
+                  <p><strong>Employee Deferral:</strong> $24,500 (2026) / $25,500 (2027)</p>
                   <p><strong>Roth Option:</strong> Yes (Employee side)</p>
                   <p><strong>Form 5500 Required:</strong> Only if balance &gt; $250,000</p>
                   <p><strong>Best For:</strong> Solo pros seeking maximum tax reduction.</p>
@@ -194,7 +194,7 @@ export default function SelfEmployedRetirementPlansPage() {
               <div className="rounded-2xl border border-emerald-500/20 bg-slate-950/60 p-5 space-y-3">
                 <span className="text-sm font-bold text-emerald-300 block">SEP-IRA</span>
                 <div className="text-xs space-y-1.5 text-slate-300">
-                  <p><strong>Max Cap:</strong> $70,000 (20% of net profit)</p>
+                  <p><strong>Max Cap:</strong> $72,000 (2026) / $75,000 (2027)</p>
                   <p><strong>Employee Deferral:</strong> None</p>
                   <p><strong>Roth Option:</strong> Yes (under SECURE 2.0)</p>
                   <p><strong>Form 5500 Required:</strong> Never</p>
@@ -205,8 +205,8 @@ export default function SelfEmployedRetirementPlansPage() {
               <div className="rounded-2xl border border-violet-500/20 bg-slate-950/60 p-5 space-y-3">
                 <span className="text-sm font-bold text-violet-300 block">SIMPLE IRA</span>
                 <div className="text-xs space-y-1.5 text-slate-300">
-                  <p><strong>Max Cap:</strong> $16,500 + 3% employer match</p>
-                  <p><strong>Employee Deferral:</strong> $16,500</p>
+                  <p><strong>Max Cap:</strong> $17,000 (2026) / $17,500 (2027) + match</p>
+                  <p><strong>Employee Deferral:</strong> $17,000 (2026) / $17,500 (2027)</p>
                   <p><strong>Roth Option:</strong> Yes (SECURE 2.0)</p>
                   <p><strong>Form 5500 Required:</strong> Never</p>
                   <p><strong>Best For:</strong> Freelancers with part-time or expanding staff.</p>
@@ -222,19 +222,19 @@ export default function SelfEmployedRetirementPlansPage() {
               Consider a software consultant operating as a single-member LLC with <strong>$160,000 in net Schedule C business profit</strong> (Single filer, standard deduction):
             </p>
             <div className="rounded-2xl bg-slate-950/80 p-5 font-mono text-xs space-y-2 text-slate-300 border border-white/10">
-              <p className="text-cyan-300 font-bold">Scenario A: Without Retirement Plan</p>
+              <p className="text-cyan-300 font-bold">Scenario A: Without Retirement Plan (2026 Single)</p>
               <p>• Net Profit: $160,000</p>
               <p>• Deductible Half of SE Tax (IRC §164(f)): -$11,304</p>
               <p>• Adjusted Gross Income (AGI): $148,696</p>
-              <p>• Federal Income Tax Liability: ~$24,120</p>
+              <p>• Federal Income Tax (after $16,100 Std. Ded. &amp; 20% QBI): $18,057</p>
               <div className="my-2 border-t border-white/10" />
-              <p className="text-emerald-300 font-bold">Scenario B: Maxing Solo 401(k)</p>
-              <p>• Employee Deferral: -$23,500</p>
-              <p>• Employer Profit Sharing (~20% of SE base): -$29,739</p>
-              <p>• Total Retirement Deduction: -$53,239</p>
-              <p>• New AGI: $95,457 (Down from $148,696)</p>
-              <p>• Federal Income Tax Liability: ~$12,410</p>
-              <p className="text-emerald-400 font-bold mt-2">Immediate Income Tax Savings: $11,710 in Year 1</p>
+              <p className="text-emerald-300 font-bold">Scenario B: Maxing Solo 401(k) (2026 Limits)</p>
+              <p>• Employee Deferral: -$24,500 ($25,500 in 2027)</p>
+              <p>• Employer Profit Sharing (~20% of adjusted net): -$29,739</p>
+              <p>• Total Retirement Deduction: -$54,239</p>
+              <p>• New AGI: $94,457 (Down from $148,696)</p>
+              <p>• Federal Income Tax Liability: $8,503</p>
+              <p className="text-emerald-400 font-bold mt-2">Immediate Federal Income Tax Savings: $9,554 in Year 1 (before state tax savings)</p>
             </div>
             <p className="text-xs text-slate-400">
               * Note: Retirement contributions reduce Federal and State Adjusted Gross Income (AGI), though they do not reduce Self-Employment Tax (SECA).
@@ -243,8 +243,8 @@ export default function SelfEmployedRetirementPlansPage() {
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
-            irsCitations="IRS IRC §401, §408, §408(k) & SECURE 2.0 Act"
+            lastUpdated="2026 & 2027 Tax Years"
+            irsCitations="IRS IRC §401, §408, §408(k), Notice 2025-67 (2026), Notice 2026-66 (2027) & SECURE 2.0 Act"
           />
 
           {/* Bottom Action */}

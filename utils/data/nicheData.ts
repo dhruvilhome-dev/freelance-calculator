@@ -46,6 +46,7 @@ export interface NicheInfo {
     initialBillableHours: number;
     initialWeeksWorked: number;
     initialStateTaxRate: number;
+    initialStateCode?: string;
     initialProjectFee: number;
     initialDirectCosts: number;
   };
@@ -107,15 +108,15 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       grossRevenue: "$168,000",
       expenses: "$18,500 (Hardware, SaaS, Home Office, Health Insurance)",
       netProfit: "$149,500",
-      seTax: "$21,120",
-      fedTax: "$18,380",
-      stateTax: "$0 – $7,475 (depending on state)",
-      netTakeHome: "$109,000 – $116,000",
+      seTax: "$21,124",
+      fedTax: "$16,332",
+      stateTax: "$0 – $7,475 (0% to 5% state tax)",
+      netTakeHome: "$104,569 – $112,044",
       effectiveRate: "$109.38 / hr minimum floor rate",
       keyTakeaway: "To replicate a $140,000 salary with paid time off and health benefits, Alex must bill at least $110/hr across 1,536 annual billable hours.",
     },
     taxNuances: [
-      "Tech contractors who cross $168,600 in net earnings stop paying the 12.4% Social Security portion, increasing marginal take-home.",
+      "Tech contractors who cross the SSA wage base cap — $184,500 (2026, ~$199,783 net Schedule C profit) or $192,300 (2027, ~$208,230 net profit) on the 92.35% taxable SE base — stop paying the 12.4% Social Security portion, increasing marginal take-home.",
       "Contractors often benefit from forming an S-Corporation once net profits consistently surpass $100,000 to reduce self-employment tax via reasonable salary distributions.",
       "Dual W-2 and 1099 earners can offset Social Security wage caps from their W-2 employment against their 1099 SECA tax base.",
     ],
@@ -196,10 +197,10 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       grossRevenue: "$118,000",
       expenses: "$14,200 (Adobe CC, Figma, Fonts, iPad Pro, Studio space)",
       netProfit: "$103,800",
-      seTax: "$14,667",
-      fedTax: "$11,250",
+      seTax: "$14,666",
+      fedTax: "$8,857",
       stateTax: "$4,152 (at 4% state tax)",
-      netTakeHome: "$73,731",
+      netTakeHome: "$76,125",
       effectiveRate: "$102.60 / hr minimum floor rate",
       keyTakeaway: "Because creative output requires intensive recovery and non-billable conceptualization, Maya's 25-hour billable week requires charging at least $105/hr.",
     },
@@ -285,17 +286,17 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       grossRevenue: "$216,000",
       expenses: "$28,000 (Travel, E&O Insurance, Legal, Executive Co-working)",
       netProfit: "$188,000",
-      seTax: "$23,520 (capped SS tax)",
-      fedTax: "$27,450",
+      seTax: "$26,564",
+      fedTax: "$23,053",
       stateTax: "$9,400 (at 5% state tax)",
-      netTakeHome: "$127,630",
+      netTakeHome: "$128,983",
       effectiveRate: "$234.78 / hr effective rate",
-      keyTakeaway: "With low billable hour volume (920 hrs/yr) and enterprise overhead, charging a premium effective rate ($235+/hr) is essential to achieve a $125k+ net take-home.",
+      keyTakeaway: "With $188,000 net profit ($173,618 SE base, below the 2026/2027 SS caps) and low billable hour volume (920 hrs/yr), charging a premium effective rate ($235+/hr) is essential to clear ~$129k net.",
     },
     taxNuances: [
-      "Consulting activities are generally classified as 'Specified Service Trades or Businesses' (SSTB) under Section 199A, which phases out the 20% QBI deduction at higher taxable income thresholds ($191,950 Single / $383,900 Married in 2024).",
+      "Consulting activities are generally classified as 'Specified Service Trades or Businesses' (SSTB) under Section 199A, which phases out the 20% QBI deduction above $201,750 Single / $403,500 MFJ (2026) and $208,300 / $416,600 (2027), phasing out over widened $75,000 / $150,000 ranges.",
       "Travel expenses directly reimbursed by clients under an accountable plan are non-taxable and should not be counted as gross revenue.",
-      "Solo 401(k) contributions allow consultants to shelter up to $69,000 of high-margin earnings from current-year federal taxes.",
+      "Solo 401(k) contributions allow consultants to shelter up to $72,000 (2026) or $75,000 (2027) of high-margin earnings from current-year federal taxes (excl. age 50+ catch-up).",
     ],
     faqs: [
       {
@@ -304,7 +305,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       },
       {
         question: "Is consulting subject to the SSTB QBI phaseout limit?",
-        answer: "Yes, management and strategy consulting is a Specified Service Trade or Business (SSTB). The 20% QBI deduction begins phasing out once your taxable income crosses $191,950 for single filers or $383,900 for married filing jointly.",
+        answer: "Yes, management and strategy consulting is a Specified Service Trade or Business (SSTB). The 20% QBI deduction phases out over $75,000 (Single) / $150,000 (MFJ) starting at $201,750 / $403,500 in 2026 and $208,300 / $416,600 in 2027.",
       },
     ],
     calculatorDefaults: {
@@ -375,15 +376,15 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       expenses: "$11,500 (SEO tools, subscriptions, home office, health plan)",
       netProfit: "$90,500",
       seTax: "$12,787",
-      fedTax: "$9,150",
+      fedTax: "$6,681",
       stateTax: "$3,620 (at 4% state tax)",
-      netTakeHome: "$64,943",
+      netTakeHome: "$67,412",
       effectiveRate: "$83.47 / hr minimum target rate",
       keyTakeaway: "Elena must ensure her project fees reflect an $85+/hr floor. A 1,500-word article requiring 8 hours of research, interviews, and writing should never be priced below $680.",
     },
     taxNuances: [
       "Copywriting is an eligible trade for the full 20% Section 199A QBI deduction under qualifying income thresholds.",
-      "Self-employed health insurance premiums can be deducted 100% on Form 1040 Schedule 1 without needing to itemize deductions.",
+      "Self-employed health insurance premiums are deducted above-the-line on Form 1040 Schedule 1, Line 17 (capped at net profit, and excluding months eligible for an employer-subsidized plan from your own other job or a spouse's).",
       "Quarterly estimated tax payments must be remitted on April 15, June 15, Sept 15, and Jan 15 to prevent late-payment penalties.",
     ],
     faqs: [
@@ -464,9 +465,9 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       expenses: "$19,000 (SaaS tools, reporting connectors, home office, health plan)",
       netProfit: "$131,000",
       seTax: "$18,510",
-      fedTax: "$15,200",
+      fedTax: "$13,306",
       stateTax: "$6,550 (at 5% state tax)",
-      netTakeHome: "$90,740",
+      netTakeHome: "$92,634",
       effectiveRate: "$111.61 / hr minimum floor rate",
       keyTakeaway: "By maintaining 5 stable client retainers with low direct software costs, Jordan secures over $90k net take-home at an effective rate of $112/hr.",
     },
@@ -501,7 +502,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
     slug: "california-freelance",
     title: "California Freelancer",
     heroBadge: "State-Specific Tax Suite",
-    headline: "California Freelance Tax & Hourly Rate Calculator (2024–2025)",
+    headline: "California Freelance Tax & Hourly Rate Calculator (2026 & 2027)",
     metaDescription: "Calculate California state income tax brackets (up to 13.3%), 15.3% federal self-employment tax, AB5 compliance rules, and required contractor hourly rates.",
     overview: "Freelancing in California offers incredible access to world-class tech, entertainment, and venture-backed clients—but it comes with the nation's steepest state income tax brackets (ranging up to 13.3% for top earners) and strict regulatory standards like Assembly Bill 5 (AB5). California independent contractors must price with extreme discipline to absorb state tax withholdings, mandatory local business taxes, and high living costs.",
     benchmarks: {
@@ -542,7 +543,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       },
       {
         model: "Pass-Through Entity (PTE) Tax Election",
-        description: "Electing California's AB 150 Pass-Through Entity Tax (9.3% flat rate) to bypass the federal $10,000 SALT deduction cap.",
+        description: "Electing California's SB 132 Pass-Through Entity (PTE) elective tax (9.3% flat rate, extended through 2030) to work around the federal SALT cap ($40,400 in 2026, phasing down above $505k MAGI; $40,804 in 2027).",
         bestFor: "High-earning California S-Corporation and partnership owners.",
       },
     ],
@@ -552,17 +553,19 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       grossRevenue: "$195,000",
       expenses: "$24,000 (SF workspace, hardware, SaaS, health plan)",
       netProfit: "$171,000",
-      seTax: "$22,250",
-      fedTax: "$22,600",
-      stateTax: "$13,680 (CA FTB progressive rate avg ~8%)",
-      netTakeHome: "$112,470",
-      effectiveRate: "$135.42 / hr minimum floor rate",
-      keyTakeaway: "Due to California's $13,680 state tax bill, David must bill at least $136/hr—roughly $25/hr higher than an equivalent contractor in a zero-tax state like Texas or Florida.",
+      seTax: "$24,162",
+      fedTax: "$20,019",
+      stateTax: "$10,390 (2026 CA FTB incl. $5,900 std. ded. & $158 credit)",
+      netTakeHome: "$116,429",
+      effectiveRate: "$139.59 / hr minimum floor rate (for $120k target)",
+      keyTakeaway: "Due to California's $10,390 state income tax bill (excl. $800 LLC fee), David needs ~$140/hr to clear $120,000 net—significantly higher than an equivalent contractor in a zero-tax state like Texas or Florida.",
     },
     taxNuances: [
       "California does NOT conform to federal bonus depreciation rules; state returns require FTB Form 3885A adjustments for capitalized assets.",
-      "The California annual LLC tax is a mandatory $800 minimum franchise tax, due by the 15th day of the 4th month of your tax year (waived for the 1st year for newly formed entities).",
-      "California AB 150 allows eligible S-Corps and LLCs to pay a 9.3% elective pass-through entity tax to effectively deduct state taxes on their federal return.",
+      "The California annual LLC tax is a mandatory $800 minimum franchise tax. Note: AB 85's $0 first-year waiver expired after Dec 31, 2023 (2024–2026 formations generally owe $800). Under SB 122, first taxable years beginning 2027–2029 pay $400 in Year 1 ($800/yr thereafter).",
+      "CA SDI has no wage cap (SB 951): rates are 1.3% in 2026 and 1.4% in 2027 for W-2/covered wages (optional DIEC for sole proprietors).",
+      "Under CA SB 122 (effective Jan 1, 2027), California sales and use tax expands to digital products and SaaS ($500,000 economic nexus threshold).",
+      "CA SB 132 extends the Pass-Through Entity (PTE) elective tax through 2030 (12.5% credit reduction on June 15 shortfall rather than disqualification). Federal SALT cap context: $40,400 (2026, phasing down above $505k MAGI) / $40,804 (2027).",
     ],
     faqs: [
       {
@@ -571,7 +574,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       },
       {
         question: "Do I have to pay the $800 California LLC Franchise Tax?",
-        answer: "Yes, every registered LLC doing business in California must pay the annual $800 franchise tax to the FTB, regardless of whether you made a profit (the first year fee is waived for newly registered LLCs formed through 2024).",
+        answer: "Yes, every registered LLC doing business in California must pay the annual $800 franchise tax to the FTB, regardless of whether you made a profit (check current FTB rules for any first-year exemption eligibility).",
       },
     ],
     calculatorDefaults: {
@@ -581,6 +584,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       initialBillableHours: 30,
       initialWeeksWorked: 48,
       initialStateTaxRate: 0.08,
+      initialStateCode: "CA",
       initialProjectFee: 15_000,
       initialDirectCosts: 2_500,
     },
@@ -611,7 +615,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       },
       {
         title: "Vehicle Mileage & Travel",
-        description: "Given Texas's vast geography (Austin, Dallas, Houston, San Antonio), tracking business mileage at the standard IRS rate (67¢/mile in 2024) yields major deductions.",
+        description: "Given Texas's vast geography (Austin, Dallas, Houston, San Antonio), tracking business mileage at the standard IRS rate (76.5¢/mi in 2027; 72.5¢ H1 / 76.0¢ H2 in 2026) yields major deductions.",
       },
       {
         title: "Hardware, Software & Professional Services",
@@ -641,22 +645,23 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       grossRevenue: "$142,000",
       expenses: "$16,000 (Software, travel, home office, health plan)",
       netProfit: "$126,000",
-      seTax: "$17,800",
-      fedTax: "$14,100",
+      seTax: "$17,803",
+      fedTax: "$12,488",
       stateTax: "$0.00 (0% Texas state income tax)",
-      netTakeHome: "$94,100",
-      effectiveRate: "$105.65 / hr minimum floor rate",
-      keyTakeaway: "Thanks to Texas's 0% state income tax, Sarah keeps $94,100 of her $126k net profit—saving over $8,000/year compared to peers in California or New York.",
+      netTakeHome: "$95,709",
+      effectiveRate: "$104.90 / hr minimum floor rate (for $95k target)",
+      keyTakeaway: "Thanks to Texas's 0% state income tax, Sarah keeps $95,709 of her $126k net profit—saving over $8,000/year compared to peers in California or New York.",
     },
     taxNuances: [
       "Texas has ZERO personal state income tax, meaning no state quarterly estimated tax vouchers are required.",
-      "The Texas Franchise Tax exemption threshold is $2.47 million for the 2024–2025 biennium; solo freelancers earning under this threshold owe $0 in franchise tax (though a No Tax Due Information Report must still be filed).",
+      "The Texas Franchise Tax no-tax-due threshold is $2.65 million for 2026–2027 report years; solo freelancers below the threshold owe $0 in franchise tax.",
+      "Texas discontinued Form 05-163 (No Tax Due Report) starting with the 2024 report year (SB 3). Registered entities below $2.65M owe $0 and instead file Form 05-102 (Public Information Report) or Form 05-167 (Ownership Information Report) by May 15.",
       "Sales tax may apply to certain data processing and information services in Texas at the state 6.25% + local rate.",
     ],
     faqs: [
       {
         question: "Do Texas freelancers have to pay the Texas Franchise Tax?",
-        answer: "Most solo freelancers owe $0 in Texas Franchise Tax because the statutory exemption threshold is $2.47 million. However, registered Texas LLCs and corporations must still submit an annual 'No Tax Due Information Report' to the Texas Comptroller by May 15.",
+        answer: "Most solo freelancers owe $0 in Texas Franchise Tax because the no-tax-due threshold is $2.65 million for 2026–2027 report years. Texas discontinued Form 05-163 (No Tax Due Report) under SB 3; registered entities at or below $2.65M instead file Form 05-102 (Public Information Report) or Form 05-167 (Ownership Information Report) by May 15.",
       },
       {
         question: "How do I calculate quarterly estimated taxes in Texas?",
@@ -670,6 +675,7 @@ export const NICHE_DATA: Record<string, NicheInfo> = {
       initialBillableHours: 28,
       initialWeeksWorked: 48,
       initialStateTaxRate: 0.00,
+      initialStateCode: "TX",
       initialProjectFee: 8_000,
       initialDirectCosts: 1_000,
     },

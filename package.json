@@ -8,7 +8,9 @@
     "prebuild": "rm -rf .next",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "npx tsx verify.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

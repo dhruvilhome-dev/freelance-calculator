@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthorBio from "../../../components/AuthorBio";
 
 export const metadata: Metadata = {
-  title: "S-Corp Election for Freelancers: How to Reduce Self-Employment Tax (2025–2026)",
+  title: "S-Corp Election for Freelancers: How to Reduce Self-Employment Tax (2026 & 2027)",
   description: "When should a freelancer elect S-Corp taxation? Learn the salary vs distribution split strategy, Form 2553 deadlines, and the income threshold where the SE tax savings outweigh the costs.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/guides/s-corp-election-freelancers",
@@ -24,10 +24,10 @@ export default function SCorpElectionGuidePage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-08-20T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -90,7 +90,7 @@ export default function SCorpElectionGuidePage() {
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS Form 2553 &amp; Reasonable Compensation</span>
             <span>&bull;</span>
@@ -105,7 +105,7 @@ export default function SCorpElectionGuidePage() {
               The Most Popular Tax Strategy for High-Earning Independent Contractors
             </h2>
             <p>
-              As a sole proprietor or single-member LLC, every dollar of your net business profit is subject to the <strong>15.3% Self-Employment Tax (SECA)</strong> (12.4% Social Security up to $176,100 + 2.9% Medicare with no cap). When your net profit crosses $100,000, $150,000, or $200,000+, your self-employment tax bill alone can exceed $20,000 to $25,000 annually.
+              As a sole proprietor or single-member LLC, every dollar of your net business profit is subject to the <strong>15.3% Self-Employment Tax (SECA)</strong> (12.4% Social Security up to <strong>$184,500 in 2026</strong> / <strong>$192,300 in 2027</strong> + 2.9% Medicare with no cap). When your net profit crosses $100,000, $150,000, or $200,000+, your self-employment tax bill alone can exceed $20,000 to $25,000 annually.
             </p>
             <p>
               By electing to have your business entity taxed as an <strong>S-Corporation</strong> under <strong>Subchapter S of the Internal Revenue Code (IRS Form 2553)</strong>, you can legally divide your business earnings between a <strong>W-2 salary</strong> (subject to payroll taxes) and <strong>shareholder distributions</strong> (completely exempt from the 15.3% SE tax).
@@ -188,22 +188,21 @@ export default function SCorpElectionGuidePage() {
               Let&apos;s compare the tax liability of a senior tech consultant with <strong>$180,000 net profit</strong> operating as a Sole Proprietor vs an S-Corp ($90k Salary / $90k Distribution split):
             </p>
             <div className="rounded-2xl bg-slate-950/80 p-5 font-mono text-xs space-y-2 text-slate-300 border border-white/10">
-              <p className="text-cyan-300 font-bold">Option 1: Sole Proprietorship (Schedule C)</p>
+              <p className="text-cyan-300 font-bold">Option 1: Sole Proprietorship (Schedule C — 2026 Single)</p>
               <p>• Taxable SE Base ($180k × 92.35%): $166,230</p>
-              <p>• Social Security Tax (12.4% on $166,230): $20,612</p>
-              <p>• Medicare Tax (2.9% on $166,230): $4,821</p>
-              <p>• Total Self-Employment Tax: <strong className="text-rose-400">$25,433</strong></p>
+              <p>• Total Self-Employment Tax (SECA 15.3%): <strong className="text-rose-400">$25,433</strong></p>
+              <p>• Federal Income Tax (after ½ SE ded., $16,100 Std. Ded. &amp; QBI): $21,625</p>
+              <p>• Total Sole Prop Federal + SE Cost: <strong className="text-rose-400">$47,058</strong></p>
               <div className="my-3 border-t border-white/10" />
               <p className="text-emerald-300 font-bold">Option 2: S-Corporation (Form 1120-S + Form 2553)</p>
               <p>• W-2 Reasonable Salary: $90,000</p>
               <p>• FICA Payroll Tax (15.3% on $90,000): $13,770</p>
-              <p>• Shareholder Distribution: $90,000</p>
-              <p>• FICA Tax on Distributions: <strong className="text-emerald-400">$0.00</strong></p>
-              <p>• Total Payroll Tax: <strong className="text-emerald-300">$13,770</strong></p>
+              <p>• Federal Income Tax (QBI applies to K-1 profit only): $25,812</p>
+              <p>• Payroll &amp; Form 1120-S CPA Admin Cost: $2,500</p>
+              <p>• Total S-Corp Cost: <strong className="text-emerald-300">$42,082</strong></p>
               <div className="my-3 border-t border-white/10" />
-              <p className="text-emerald-400 font-bold">Gross Tax Savings: $11,663</p>
-              <p className="text-slate-400">Minus Annual S-Corp Payroll &amp; CPA Admin Costs: -$2,500</p>
-              <p className="text-emerald-300 font-bold text-sm mt-1">Net Cash Savings: $9,163 Every Single Year</p>
+              <p className="text-emerald-300 font-bold text-sm mt-1">Net Cash Savings (incl. QBI reduction &amp; admin): $4,976 / year</p>
+              <p className="text-[11px] text-slate-500 pt-1">*(Paying a $90,000 W-2 salary reduces QBI-eligible K-1 business income. State-level S-Corp taxes also apply—for example, California charges the greater of 1.5% of net income or $800 after Year 1.)</p>
             </div>
           </section>
 
@@ -222,7 +221,7 @@ export default function SCorpElectionGuidePage() {
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
+            lastUpdated="2026 & 2027 Tax Years"
             irsCitations="IRS Form 2553, Rev. Proc. 2013-30, IRC Subchapter S & §1402(a)"
           />
 

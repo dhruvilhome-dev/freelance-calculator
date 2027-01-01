@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "../../components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Our Team | Freelance Tax Calculator Suite",
+  title: "Contact Our Team",
   description:
     "Reach out with questions about our tax calculation models, feedback on the calculator interface, or suggestions for new niche tools. We respond within 24–48 hours.",
   alternates: {

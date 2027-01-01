@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import TaxCalculatorSuite from "../../../components/calculators/TaxCalculatorSuite";
 import AdBreakDivider from "../../../components/monetization/AdBreakDivider";
-import SidebarAdSlot from "../../../components/monetization/SidebarAdSlot";
 import { NICHE_DATA } from "../../../utils/data/nicheData";
 
 interface CalculatorNichePageProps {
@@ -24,19 +23,15 @@ export async function generateMetadata({
 
   if (!data) {
     return {
-      title: "Freelance Calculator | Freelance Calc Suite",
+      title: "Freelance Calculator",
     };
   }
 
   return {
-    title: `${data.headline} | Freelance Calc Suite`,
+    title: data.headline,
     description: data.metaDescription,
     alternates: {
       canonical: `https://www.freelancecalcsuite.online/calculator/${niche}`,
-    },
-    robots: {
-      index: false,
-      follow: true,
     },
     openGraph: {
       title: `${data.title} Tax & Hourly Rate Calculator`,
@@ -152,24 +147,29 @@ export default async function CalculatorNichePage({
       </div>
 
       {/* Interactive Calculator Section (Pre-configured with niche defaults) */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 xl:flex-row xl:items-start">
-        <div className="flex-1">
-          <TaxCalculatorSuite
-            initialGrossRevenue={data.calculatorDefaults.initialGrossRevenue}
-            initialExpenses={data.calculatorDefaults.initialExpenses}
-            initialDesiredTakeHome={data.calculatorDefaults.initialDesiredTakeHome}
-            initialBillableHours={data.calculatorDefaults.initialBillableHours}
-            initialWeeksWorked={data.calculatorDefaults.initialWeeksWorked}
-            initialStateTaxRate={data.calculatorDefaults.initialStateTaxRate}
-            initialProjectFee={data.calculatorDefaults.initialProjectFee}
-            initialDirectCosts={data.calculatorDefaults.initialDirectCosts}
-          />
-          <AdBreakDivider />
-        </div>
-        <aside className="hidden shrink-0 xl:block">
-          <SidebarAdSlot />
-        </aside>
-      </div>
+      <TaxCalculatorSuite
+        initialGrossRevenue={data.calculatorDefaults.initialGrossRevenue}
+        initialExpenses={data.calculatorDefaults.initialExpenses}
+        initialDesiredTakeHome={data.calculatorDefaults.initialDesiredTakeHome}
+        initialBillableHours={data.calculatorDefaults.initialBillableHours}
+        initialWeeksWorked={data.calculatorDefaults.initialWeeksWorked}
+        initialStateTaxRate={data.calculatorDefaults.initialStateTaxRate}
+        initialStateCode={data.calculatorDefaults.initialStateCode ?? "NONE"}
+        initialProjectFee={data.calculatorDefaults.initialProjectFee}
+        initialDirectCosts={data.calculatorDefaults.initialDirectCosts}
+        headingLevel="h2"
+        showSidebar
+        afterCalculator={
+          <>
+            {data.slug === "california-freelance" ? (
+              <p className="mt-3 text-center text-xs text-slate-400">
+                <strong className="text-amber-300">State model note:</strong> When California (CA) is selected above, 2026 progressive FTB brackets (incl. std. deduction &amp; credit) apply automatically; if switching to a custom flat-rate fallback, the quick preset baseline reflects roughly an 8% estimated effective California rate.
+              </p>
+            ) : null}
+            <AdBreakDivider />
+          </>
+        }
+      />
 
       {/* Substantive Niche-Specific Editorial Content */}
       <div className="mx-auto mt-16 max-w-5xl space-y-16 text-slate-300">
@@ -178,7 +178,7 @@ export default async function CalculatorNichePage({
         <section className="rounded-3xl border border-white/10 bg-slate-900/80 p-8 sm:p-10">
           <div className="border-b border-white/10 pb-4">
             <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-              {data.title} Rate Benchmarks (2025–2026 Market Data)
+              {data.title} Rate Benchmarks (2026–2027 Market Data)
             </h2>
             <p className="mt-1 text-sm text-slate-400">
               Industry rate distribution across experience tiers for independent contractors and solo practitioners.
@@ -218,7 +218,7 @@ export default async function CalculatorNichePage({
         <section className="space-y-6">
           <div className="border-b border-white/10 pb-4">
             <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Common Tax Deductions for {data.title}s
+              Common Tax Deductions: {data.title}
             </h2>
             <p className="mt-1 text-sm text-slate-400">
               Maximize your Schedule C write-offs by tracking all legitimate business overhead.
@@ -241,7 +241,7 @@ export default async function CalculatorNichePage({
         <section className="rounded-3xl border border-white/10 bg-slate-900/80 p-8 sm:p-10">
           <div className="border-b border-white/10 pb-4">
             <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Optimal Pricing Strategies for {data.title}s
+              Optimal Pricing Strategies: {data.title}
             </h2>
             <p className="mt-1 text-sm text-slate-400">
               Aligning your billing model with client expectations and project scope.
@@ -319,7 +319,7 @@ export default async function CalculatorNichePage({
         {/* Tax Nuances & Compliance */}
         <section className="space-y-4">
           <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Tax & Legal Nuances for {data.title}s
+            Tax &amp; Legal Nuances: {data.title}
           </h2>
           <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 space-y-3">
             {data.taxNuances.map((nuance, idx) => (
@@ -334,7 +334,7 @@ export default async function CalculatorNichePage({
         {/* Niche FAQ */}
         <section className="rounded-3xl border border-white/10 bg-slate-900/80 p-8 sm:p-10">
           <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Frequently Asked Questions for {data.title}s
+            Frequently Asked Questions: {data.title}
           </h2>
           <div className="mt-6 space-y-5">
             {data.faqs.map((faq, idx) => (

@@ -1,86 +1,134 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuthorBio from "../../components/AuthorBio";
+import GuidesExplorer, { type GuideCatalogItem } from "../../components/GuidesExplorer";
 
 export const metadata: Metadata = {
-  title: "Freelance Tax & Financial Guides | Expert Insights for 1099 Contractors",
-  description: "Comprehensive, in-depth financial guides covering freelance quarterly estimated taxes, Schedule C deductions, 1099 vs W2 rate modeling, and self-employment tax strategies.",
+  title: "Freelance Tax & Financial Guides — 1099 Contractor Playbooks",
+  description:
+    "In-depth, IRS-referenced financial guides covering quarterly estimated taxes, Schedule C deductions, dual W-2 + 1099 filing, S-Corp elections, multi-state remote taxes, and audit recordkeeping.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/guides",
   },
   openGraph: {
     title: "Freelance Tax & Financial Guides",
-    description: "Expert tax planning and pricing strategy guides for US freelancers, contractors, and consultants.",
+    description:
+      "Practical tax planning and pricing strategy guides for US freelancers, contractors, and solo consultants.",
     url: "https://www.freelancecalcsuite.online/guides",
     type: "website",
   },
 };
 
 export default function GuidesPage() {
-  const guides = [
+  const guides: GuideCatalogItem[] = [
     {
       slug: "quarterly-estimated-taxes",
-      title: "The Complete Guide to Quarterly Estimated Taxes (IRS Form 1040-ES)",
-      description: "Master the 4 annual IRS payment deadlines, safe harbor rules to avoid underpayment penalties, and step-by-step payment methods via IRS Direct Pay.",
+      title: "Quarterly Estimated Taxes (IRS Form 1040-ES & Safe Harbor)",
+      description:
+        "Master the 4 annual IRS payment deadlines, 90% vs. 100%/110% Safe Harbor rules to avoid Form 2210 penalties, and step-by-step IRS Direct Pay instructions.",
       category: "Tax Compliance",
-      readTime: "9 min read",
+      readTime: "10 min read",
       badgeColor: "bg-cyan-400/10 text-cyan-300 border-cyan-400/20",
     },
     {
       slug: "freelance-tax-deductions",
-      title: "The Ultimate Schedule C Tax Deductions Checklist for Freelancers",
-      description: "Discover every legitimate tax write-off: home office deductions, Section 179 hardware expensing, self-employed health insurance, and retirement plans.",
+      title: "The Ultimate Schedule C Tax Deductions Checklist",
+      description:
+        "Explore legitimate IRC §162 write-offs: home office rules, Section 179 equipment expensing, 2026 & 2027 business mileage, health insurance, and retirement shelters.",
       category: "Tax Deductions",
       readTime: "12 min read",
       badgeColor: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
     },
     {
       slug: "1099-vs-w2-tax-difference",
-      title: "1099 Contractor vs W-2 Employee: Tax Rates & True Rate Multiplier",
-      description: "Understand the financial gap between employee salary and contractor revenue, factoring in SECA 15.3%, health coverage, PTO, and overhead gross-up.",
+      title: "1099 Contractor vs. W-2 Employee: Tax & Rate Multiplier",
+      description:
+        "Break down the real compensation gap between employee salary and 1099 revenue, factoring in SECA 15.3%, health benefits, 401(k) match, PTO, and QBI.",
       category: "Pricing & Strategy",
       readTime: "10 min read",
       badgeColor: "bg-violet-400/10 text-violet-300 border-violet-400/20",
     },
     {
+      slug: "dual-w2-and-1099-income-taxes",
+      title: "Dual W-2 + 1099 Side-Income Tax Coordination Guide",
+      description:
+        "How W-2 wages interact with the Social Security wage cap ($184,500 in 2026), Additional Medicare Tax, and using W-4 extra withholding instead of 1040-ES vouchers.",
+      category: "Tax Compliance",
+      readTime: "10 min read",
+      badgeColor: "bg-cyan-400/10 text-cyan-300 border-cyan-400/20",
+    },
+    {
+      slug: "s-corp-election-freelancers",
+      title: "S-Corp Election (Form 2553): Salary Split & QBI Trade-Offs",
+      description:
+        "The reasonable compensation vs. shareholder distribution split, payroll/1120-S admin costs, and how the Section 199A QBI deduction changes your breakeven profit.",
+      category: "Business Structure",
+      readTime: "11 min read",
+      badgeColor: "bg-rose-400/10 text-rose-300 border-rose-400/20",
+    },
+    {
+      slug: "llc-vs-sole-proprietor-vs-scorp",
+      title: "Sole Proprietor vs. Single-Member LLC vs. S-Corp Comparison",
+      description:
+        "Compare legal liability protection, IRS tax forms, state franchise fees, QBI treatment, and compliance complexity at every freelance revenue milestone.",
+      category: "Business Structure",
+      readTime: "11 min read",
+      badgeColor: "bg-rose-400/10 text-rose-300 border-rose-400/20",
+    },
+    {
       slug: "self-employed-retirement-plans",
-      title: "Self-Employed Retirement Plans: SEP-IRA, Solo 401(k) & SIMPLE IRA",
-      description: "Compare contribution limits, tax deductions, and setup requirements for the three major self-employed retirement vehicles for 1099 contractors in 2025–2026.",
+      title: "Self-Employed Retirement: Solo 401(k), SEP-IRA & SIMPLE IRA",
+      description:
+        "Compare 2026 & 2027 contribution caps ($72,000 in 2026; $75,000 in 2027), employee vs. employer math, catch-up rules, and year-end setup deadlines.",
       category: "Retirement Planning",
       readTime: "10 min read",
       badgeColor: "bg-blue-400/10 text-blue-300 border-blue-400/20",
     },
     {
       slug: "home-office-deduction-rules",
-      title: "Home Office Deduction Rules for Freelancers (IRC §280A Complete Guide)",
-      description: "The IRS regular and exclusive use test explained, simplified vs actual expense method compared with a worked example, and how to file on Form 8829.",
+      title: "Home Office Deduction Rules (IRC §280A & Form 8829)",
+      description:
+        "The IRS exclusive and regular use test explained, simplified $5/sq ft vs. actual expense comparison, and how to document workspace square footage.",
       category: "Tax Deductions",
       readTime: "9 min read",
       badgeColor: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
     },
     {
       slug: "freelance-health-insurance-deduction",
-      title: "Self-Employed Health Insurance Deduction: The Complete Freelancer Guide",
-      description: "How to deduct 100% of health, dental, and vision premiums above-the-line on Form 1040 — eligibility rules, ACA marketplace interaction, and worked tax savings example.",
+      title: "Self-Employed Health Insurance Deduction (IRC §162(l))",
+      description:
+        "How to deduct 100% of medical, dental, and vision premiums above the line on Form 1040 Schedule 1, including ACA marketplace and spouse-plan eligibility limits.",
       category: "Tax Deductions",
       readTime: "9 min read",
       badgeColor: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
     },
     {
       slug: "california-state-taxes-freelancers",
-      title: "California Freelance Taxes: FTB, SDI & AB5 Guide (2025–2026)",
-      description: "FTB estimated tax deadlines, California income tax brackets up to 13.3%, SDI obligations, and the AB5 independent contractor test for CA freelancers.",
+      title: "California Freelance Taxes: FTB Brackets, LLC Fee & AB5",
+      description:
+        "Franchise Tax Board 540-ES deadlines, progressive brackets up to 13.3%, the $800 annual LLC tax, AB 150 PTE election, and AB5 contractor rules.",
       category: "State Taxes",
       readTime: "11 min read",
       badgeColor: "bg-amber-400/10 text-amber-300 border-amber-400/20",
     },
     {
-      slug: "s-corp-election-freelancers",
-      title: "S-Corp Election for Freelancers: When It Saves You Money on SE Tax",
-      description: "The salary vs distribution split strategy, the income threshold where S-Corp savings justify admin costs, and the Form 2553 election deadline explained.",
-      category: "Business Structure",
-      readTime: "11 min read",
-      badgeColor: "bg-rose-400/10 text-rose-300 border-rose-400/20",
+      slug: "remote-freelancer-multi-state-taxes",
+      title: "Remote Freelancers & Multi-State Tax Nexus Guide",
+      description:
+        "Navigate state domicile vs. nonresident sourcing, New York's Convenience of the Employer rule, threshold days, and avoiding double taxation via state tax credits.",
+      category: "State Taxes",
+      readTime: "10 min read",
+      badgeColor: "bg-amber-400/10 text-amber-300 border-amber-400/20",
+    },
+    {
+      slug: "freelance-expense-recordkeeping-audit-guide",
+      title: "IRS Bookkeeping, Receipt Retention & Audit-Proofing Guide",
+      description:
+        "Under IRC §6001, learn how long to keep tax records, how to structure separate business banking, log business mileage, and avoid common Schedule C audit triggers.",
+      category: "Tax Compliance",
+      readTime: "10 min read",
+      badgeColor: "bg-cyan-400/10 text-cyan-300 border-cyan-400/20",
     },
   ];
 
@@ -89,32 +137,13 @@ export default function GuidesPage() {
     "@type": "CollectionPage",
     name: "Freelance Tax & Financial Guides",
     description:
-      "Comprehensive, in-depth financial guides covering freelance quarterly estimated taxes, Schedule C deductions, 1099 vs W2 rate modeling, and self-employment tax strategies.",
+      "Comprehensive financial guides covering freelance quarterly estimated taxes, Schedule C deductions, dual W-2/1099 coordination, S-Corp elections, and state taxes.",
     url: "https://www.freelancecalcsuite.online/guides",
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
       url: "https://www.freelancecalcsuite.online",
     },
-  };
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://www.freelancecalcsuite.online",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Guides",
-        item: "https://www.freelancecalcsuite.online/guides",
-      },
-    ],
   };
 
   return (
@@ -123,80 +152,42 @@ export default function GuidesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
       <div className="mx-auto max-w-5xl">
-        
-        {/* Header */}
         <div className="border-b border-white/10 pb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
             <span>Knowledge Hub</span>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Freelance Tax & Financial Guides
+          <h1 className="page-title mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Freelance Tax &amp; Financial Guides
           </h1>
           <p className="mt-3 text-base text-slate-300 max-w-3xl leading-relaxed">
-            In-depth, actionable financial resources designed to help independent contractors, consultants, and solo practitioners navigate IRS regulations, maximize tax savings, and build profitable businesses.
+            Practical, IRS-referenced playbooks covering quarterly taxes, Schedule C write-offs, business entity selection, dual W-2 + 1099 income, and multi-state remote contracting.
           </p>
         </div>
 
-        {/* Guides Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-8">
-          {guides.map((guide) => (
-            <article
-              key={guide.slug}
-              className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-900/70 p-6 sm:p-8 hover:border-cyan-400/50 hover:bg-slate-900 transition-all backdrop-blur-sm"
-            >
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${guide.badgeColor}`}>
-                    {guide.category}
-                  </span>
-                  <span className="text-xs text-slate-400">{guide.readTime}</span>
-                </div>
-                <h2 className="mt-4 text-xl font-bold text-white group-hover:text-cyan-300 transition-colors sm:text-2xl">
-                  <Link href={`/guides/${guide.slug}`}>
-                    <span className="absolute inset-0" />
-                    {guide.title}
-                  </Link>
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  {guide.description}
-                </p>
-              </div>
+        <Suspense fallback={<div className="mt-8 text-xs text-slate-400">Loading guides...</div>}>
+          <GuidesExplorer guides={guides} />
+        </Suspense>
 
-              <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-cyan-400">
-                <span>Read complete guide</span>
-                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* E-E-A-T Editorial Verification */}
         <AuthorBio
-          lastUpdated="2025–2026 Tax Year"
-          irsCitations="IRS Rev. Proc. 2024-40, Form 1040-ES, Form 2553 & IRC §1401"
+          lastUpdated="2026 & 2027 Tax Years"
+          irsCitations="IRS Rev. Proc. 2025-32 (2026), Rev. Proc. 2026-35 (2027), Notice 2025-67 / 2026-66, Form 1040-ES & IRC §1401"
         />
 
-        {/* Explore Calculators Banner */}
-        <div className="mt-16 rounded-3xl border border-white/10 bg-gradient-to-r from-cyan-950/40 via-slate-900 to-blue-950/40 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="theme-card mt-12 rounded-3xl border border-white/10 bg-gradient-to-r from-cyan-950/40 via-slate-900 to-blue-950/40 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="text-xl font-bold text-white">Need to calculate your specific tax numbers?</h3>
+            <h3 className="text-xl font-bold text-white">Model your own 2026 &amp; 2027 numbers</h3>
             <p className="mt-1 text-xs text-slate-300">
-              Use our interactive calculators to model take-home pay, federal & state taxes, and required hourly rates.
+              Run interactive projections across 50 states, compare 1099 vs. W-2 offers, or test S-Corp savings.
             </p>
           </div>
           <Link
-            href="/"
+            href="/calculators"
             className="shrink-0 rounded-2xl bg-cyan-400 px-6 py-3 text-xs font-bold text-slate-950 shadow-lg hover:bg-cyan-300 transition-colors"
           >
-            Launch Calculator &rarr;
+            Explore All Calculators &rarr;
           </Link>
         </div>
-
       </div>
     </div>
   );

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Us & Calculation Methodology | Freelance Tax Suite",
-  description: "Learn about the mission, editorial standards, and exact mathematical and IRS tax formulas powering the Freelance Tax & Hourly Rate Calculator Suite.",
+  title: "About Us & Calculation Methodology",
+  description:
+    "Learn about the mission, editorial transparency, primary IRS/SSA sources, and exact mathematical formulas powering Freelance Calc Suite.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/about",
   },
@@ -15,14 +16,15 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: "About Us & Calculation Methodology",
     url: "https://www.freelancecalcsuite.online/about",
-    description: "Mission, mathematical calculation methodology, and editorial standards of Freelance Tax Suite.",
+    description:
+      "Mathematical calculation methodology, official IRS/SSA citations, and authorship details for Freelance Calc Suite.",
     mainEntity: {
       "@type": "Person",
       name: "Dhruvil Patel",
-      jobTitle: "Founder & Lead Software Engineer",
+      jobTitle: "Founder & Software Engineer",
       worksFor: {
         "@type": "Organization",
-        name: "Freelance Tax Suite",
+        name: "Freelance Calc Suite",
         url: "https://www.freelancecalcsuite.online",
       },
     },
@@ -35,209 +37,175 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mx-auto max-w-4xl space-y-12">
-        
-        {/* Header */}
-        <div className="border-b border-white/10 pb-8">
+        <header className="border-b border-white/10 pb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
-            <span>Transparency & Standards</span>
+            <span>Transparency &amp; Mathematical Methodology</span>
           </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            About Us & Calculation Methodology
+          <h1 className="page-title mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            About Us &amp; Calculation Methodology
           </h1>
           <p className="mt-3 text-base text-slate-300 leading-relaxed">
-            Freelance Tax Suite is an independent financial modeling platform engineered to eliminate pricing guesswork and tax surprises for freelancers, contractors, and solo entrepreneurs.
+            Freelance Calc Suite is an independent educational financial modeling platform built to help 1099 contractors, freelancers, and solo business owners understand self-employment taxes, compare W-2 offers, and price services sustainably.
           </p>
-        </div>
+        </header>
 
-        {/* Mission Section */}
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-white sm:text-2xl">Our Mission</h2>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">Our Mission &amp; Scope</h2>
           <p className="text-slate-300 leading-relaxed">
-            The independent workforce is one of the fastest-growing segments of the global economy. Yet, most financial software is designed for traditional corporate employees or complex multi-employee enterprises. Solo professionals are frequently left navigating convoluted IRS tax instructions, opaque self-employment payroll requirements, and simplistic hourly rate rules of thumb that leave them undercharging by 30% or more.
+            Transitioning from W-2 employment to 1099 contracting requires accounting for the full 15.3% Self-Employment Contributions Act (SECA) tax, non-billable administrative hours, self-funded health coverage, and quarterly estimated payments. Most free online calculators either apply flat tax guesses or ignore the Section 199A QBI deduction.
           </p>
           <p className="text-slate-300 leading-relaxed">
-            Our mission is to provide <strong>100% free, mathematically rigorous, privacy-respecting financial tools</strong> that empower independent workers to price their services with authority, forecast their true tax obligations, and build sustainable solo careers.
+            Our calculators are designed for <strong>educational estimation and planning</strong>—not as a substitute for a licensed Certified Public Accountant (CPA) or Enrolled Agent (EA). Every formula runs 100% client-side in your browser and references published IRS and Social Security Administration parameters for the 2026 and 2027 tax years.
           </p>
         </section>
 
-        {/* Mathematical & IRS Tax Methodology */}
-        <section className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-8 space-y-6">
+        <section className="theme-card rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-8 space-y-6">
           <div className="border-b border-white/10 pb-4">
-            <h2 className="text-xl font-bold text-white sm:text-2xl">Calculation Methodology & Tax Engine</h2>
+            <h2 className="text-xl font-bold text-white sm:text-2xl">Exact Tax &amp; Rate Engine Formulas</h2>
             <p className="mt-1 text-xs text-slate-400">
-              How our calculator computes self-employment taxes, federal brackets, QBI deductions, and required hourly rates.
+              Open mathematical workflow shared across our Main Suite, 1099 vs. W-2 Converter, 1040-ES Safe Harbor, and S-Corp Calculators. <strong className="text-emerald-300">Last verified: January 2027 (2026 &amp; 2027 tables).</strong>
             </p>
           </div>
 
           <div className="space-y-6 text-xs sm:text-sm text-slate-300">
-            
-            {/* Step 1: Net Profit */}
             <div>
-              <h3 className="text-base font-bold text-cyan-300">1. Net Business Profit (Schedule C, Line 31)</h3>
-              <p className="mt-1 leading-relaxed text-slate-400">
-                Formula: <code className="text-cyan-200">Net Profit = Gross Revenue − Deductible Business Overhead</code>
-              </p>
+              <h3 className="text-base font-bold text-cyan-300">1. Schedule C Net Business Profit</h3>
               <p className="mt-1 leading-relaxed">
-                Taxes are never calculated on gross revenue. All legitimate overhead entered into the calculator (software, equipment, home office, insurance) is deducted first.
+                <code className="text-cyan-200">Net Profit = Gross Revenue − Ordinary &amp; Necessary Business Expenses</code>
+              </p>
+              <p className="mt-1 leading-relaxed text-slate-400">
+                Both SECA taxes and federal income taxes apply to net profit after deductible business expenses under IRC §162, never gross revenue.
               </p>
             </div>
 
-            {/* Step 2: SECA */}
             <div>
-              <h3 className="text-base font-bold text-cyan-300">2. Self-Employment Tax (IRC §1401 & SECA)</h3>
-              <p className="mt-1 leading-relaxed text-slate-400">
-                Formula: <code className="text-cyan-200">Taxable SE Base = Net Profit &times; 0.9235</code>
-              </p>
+              <h3 className="text-base font-bold text-cyan-300">2. Self-Employment Tax (SECA — IRC §1401)</h3>
               <p className="mt-1 leading-relaxed">
-                Per IRS Schedule SE, you only pay self-employment tax on 92.35% of your net profit.
+                <code className="text-cyan-200">Taxable SE Base = max(0, Net Profit) × 0.9235</code>
               </p>
               <ul className="mt-2 space-y-1 text-xs text-slate-400 list-disc pl-5">
-                <li><strong>Social Security Tax:</strong> 12.4% on taxable base up to the statutory 2025–2026 wage limit of <strong>$176,100</strong>.</li>
-                <li><strong>Medicare Tax:</strong> 2.9% on all taxable base earnings with no upper dollar limit.</li>
-                <li><strong>Additional Medicare Tax:</strong> 0.9% on self-employment earnings exceeding $200,000 (Single) or $250,000 (Married Filing Jointly).</li>
+                <li><strong>Social Security (12.4%):</strong> Applies up to the statutory wage cap of <strong>$192,300 (2027)</strong>, <strong>$184,500 (2026)</strong>, or <strong>$176,100 (2025)</strong>, reduced by any W-2 Social Security wages.</li>
+                <li><strong>Medicare (2.9%):</strong> Applies to all net SE earnings with no wage limit.</li>
+                <li><strong>Additional Medicare (0.9%):</strong> Applies above $200,000 (Single) or $250,000 (Married Filing Jointly).</li>
               </ul>
             </div>
 
-            {/* Step 3: Federal Income Tax */}
             <div>
-              <h3 className="text-base font-bold text-cyan-300">3. Federal Income Tax & Deductions</h3>
-              <p className="mt-1 leading-relaxed">
-                Before applying progressive federal income tax brackets, the engine applies statutory adjustments:
-              </p>
+              <h3 className="text-base font-bold text-cyan-300">3. Federal Income Tax &amp; Section 199A QBI</h3>
               <ul className="mt-2 space-y-1 text-xs text-slate-400 list-disc pl-5">
-                <li><strong>Deductible Half of SE Tax (IRC §164(f)):</strong> 50% of your total self-employment tax is subtracted above-the-line from gross income.</li>
-                <li><strong>Standard Deduction (2025–2026):</strong> $15,000 for single filers; $30,000 for married couples filing jointly.</li>
-                <li><strong>Section 199A QBI Deduction:</strong> Up to a 20% deduction on qualified business net income for eligible pass-through entities.</li>
-                <li><strong>Progressive Brackets:</strong> Taxable federal income is processed through graduated marginal tiers (10%, 12%, 22%, 24%, 32%, 35%, 37%).</li>
+                <li><strong>Deductible Half of SE Tax (IRC §164(f)):</strong> 50% of SECA tax is subtracted above the line.</li>
+                <li><strong>Standard Deduction:</strong> <strong>$16,600 Single / $33,200 MFJ (2027)</strong>; <strong>$16,100 / $32,200 (2026)</strong>; <strong>$15,750 / $31,500 (2025 post-OBBBA)</strong>.</li>
+                <li><strong>Section 199A QBI Deduction:</strong> Models up to 20% of qualified business income (capped at 20% of taxable income before QBI).</li>
+                <li><strong>Progressive Federal Brackets:</strong> Computed piecewise across all 7 IRS marginal tiers (10% through 37%).</li>
+                <li><strong>50-State + DC Support:</strong> Uses progressive bracket schedules for CA, NY, NJ, and MA, flat/effective rates for remaining taxing states, and 0% for AK, FL, NV, NH, SD, TN, TX, WA, and WY.</li>
               </ul>
             </div>
 
-            {/* Step 4: Hourly Rate Solver */}
             <div>
-              <h3 className="text-base font-bold text-cyan-300">4. Target Hourly Rate Iterative Solver</h3>
-              <p className="mt-1 leading-relaxed">
-                Unlike primitive calculators that use flat percentage guesses, our rate engine uses a binary search iterative convergence algorithm. It precisely gross-ups your desired net take-home salary, adding exact progressive tax liabilities and deductible overhead, and divides by your available billable capacity (<code className="text-cyan-200">Billable Hours/Wk &times; Annual Work Weeks</code>) to determine your true minimum hourly floor rate.
+              <h3 className="text-base font-bold text-cyan-300">4. Binary-Search Rate Solver</h3>
+              <p className="mt-1 leading-relaxed text-slate-400">
+                To solve for your minimum hourly floor rate, our solver runs 60 iterations of binary search over gross revenue until <code className="text-cyan-200">netAfterTaxes</code> converges on your target take-home pay, then divides by annual billable hours.
               </p>
             </div>
-
           </div>
         </section>
 
-        {/* Editorial Standards & Mathematical Verification */}
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-white sm:text-2xl">Editorial Standards &amp; Mathematical Verification</h2>
-          <p className="text-slate-300 leading-relaxed">
-            All educational content, tax bracket constants, mathematical models, and deduction thresholds published on Freelance Tax Suite undergo rigorous verification against official statutory documentation published by the Internal Revenue Service (IRS), the US Department of the Treasury, and state taxing departments:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400">IRS Publications &amp; Rev. Procs</h3>
-              <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
-                <li><strong>IRS Rev. Proc. 2024-40:</strong> 2025–2026 inflation-adjusted federal tax brackets, standard deduction ($15,000 Single / $30,000 MFJ), and statutory phaseouts.</li>
-                <li><strong>IRS Publication 334:</strong> Tax Guide for Small Business (Schedule C allowable business expenses, depreciation basics, and sole proprietorship recordkeeping).</li>
-                <li><strong>IRS Publication 505 &amp; Form 1040-ES:</strong> Safe harbor guidelines, annualized income installment methods, and quarterly estimated tax deadlines.</li>
-                <li><strong>IRS Publication 535:</strong> Business Expense eligibility, startup costs, and deductible trade or business overhead.</li>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">Official Primary Sources</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="theme-card rounded-2xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400">IRS Guidance &amp; Publications</h3>
+              <ul className="space-y-2 text-xs text-slate-300 list-disc pl-4">
+                <li>
+                  <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS Self-Employment Tax Overview (Schedule SE)
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS Form 1040-ES &amp; Publication 505 (Estimated Taxes)
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.irs.gov/forms-pubs/about-schedule-c-form-1040" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS Schedule C (Form 1040) Profit or Loss from Business
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS Section 199A Qualified Business Income Deduction
+                  </a>
+                </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400">Internal Revenue Code (IRC) Statutes</h3>
-              <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
-                <li><strong>IRC §1401 &amp; §1402:</strong> Self-Employment Contributions Act (SECA 15.3% rate, 92.35% net profit base multiplier, and $176,100 OASDI cap).</li>
-                <li><strong>IRC §199A:</strong> Qualified Business Income (QBI) pass-through deduction modeling up to 20% of net income.</li>
-                <li><strong>IRC §164(f):</strong> Statutory above-the-line deduction for exactly 50% of self-employment tax liabilities on Form 1040.</li>
-                <li><strong>IRC §280A &amp; §162(l):</strong> Home office exclusive-use deduction rules and self-employed health insurance premium adjustments.</li>
+            <div className="theme-card rounded-2xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400">Wage Base, Retirement &amp; State Agencies</h3>
+              <ul className="space-y-2 text-xs text-slate-300 list-disc pl-4">
+                <li>
+                  <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS Rev. Proc. 2025-32 (2026), Rev. Proc. 2026-35 (2027), Notice 2025-67 / 2026-66 &amp; SSA Wage Base (2026–2027)
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.irs.gov/retirement-plans/one-participant-401k-plans" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS One-Participant (Solo) 401(k) Plans
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    IRS Standard Business Mileage Rates
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.ftb.ca.gov/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
+                    California Franchise Tax Board (FTB)
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
-          <p className="text-xs text-slate-400">
-            <strong>Annual Audit Cycle:</strong> Tax tables, Social Security wage bases, and state marginal rates are verified and updated every December upon IRS and state revenue department publication release.
-          </p>
         </section>
 
-        {/* Author & Founder E-E-A-T Section */}
-        <section className="rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-slate-900 to-slate-950 p-6 sm:p-8 space-y-6">
-          <div className="border-b border-white/10 pb-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-0.5 text-xs font-semibold text-cyan-300">
-              <span>Editorial Leadership &amp; Authorship</span>
-            </div>
-            <h2 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Meet the Creator &amp; Financial Modeling Team
-            </h2>
-            <p className="mt-1 text-xs text-slate-400">
-              Transparent authorship and continuous research backing every formula and article on Freelance Tax Suite.
-            </p>
-          </div>
-
+        <section className="theme-card rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-slate-900 to-slate-950 p-6 sm:p-8 space-y-5">
           <div className="flex flex-col sm:flex-row items-start gap-6">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-2xl font-black text-slate-950 shadow-lg shadow-cyan-500/20">
               DP
             </div>
             <div className="space-y-3">
               <div>
-                <h3 className="text-lg font-bold text-white">Dhruvil Patel</h3>
+                <h2 className="text-lg font-bold text-white">Dhruvil Patel</h2>
                 <p className="text-xs font-medium text-cyan-300">
-                  Founder, Lead Software Engineer &amp; Financial Modeling Specialist
+                  Founder &amp; Software Engineer
                 </p>
               </div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Dhruvil is a full-stack engineer and independent contractor who built Freelance Tax Suite after experiencing first-hand the lack of accurate, privacy-first tax modeling software for solo professionals. Combining modern algorithmic iterative solvers with direct IRS statutory rules (IRC §1401, §199A, §164), he created this platform to give freelancers mathematical clarity and confidence when quoting client rates and forecasting quarterly taxes.
+                Dhruvil is a full-stack software engineer who built Freelance Calc Suite as a transparent, privacy-first financial modeling tool for independent contractors. Source code and mathematical test suites are openly maintained and updated whenever IRS annual inflation adjustments are released.
               </p>
-              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-1">
-                <span>📍 Registered Office: Ahmedabad, Gujarat, India (Operating Digitally Worldwide)</span>
-                <span>•</span>
-                <span>✉️ <a href="mailto:support@freelancecalcsuite.online" className="text-cyan-400 hover:underline">support@freelancecalcsuite.online</a></span>
-                <span>•</span>
-                <span className="text-emerald-400">✓ Actively maintained for 2025–2026 tax provisions</span>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                <span>Based in Ahmedabad, Gujarat, India</span>
+                <span>&bull;</span>
+                <a href="mailto:support@freelancecalcsuite.online" className="text-cyan-400 hover:underline">
+                  support@freelancecalcsuite.online
+                </a>
+                <span>&bull;</span>
+                <a
+                  href="https://github.com/dhruvilhome-dev/freelance-calculator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 hover:underline"
+                >
+                  GitHub Repository
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Business Information & Feedback Section */}
-        <section className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
-            <div>
-              <h2 className="text-lg font-bold text-white">Contact &amp; Feedback Channel</h2>
-              <p className="text-xs text-slate-400">Reach our engineering and editorial team directly.</p>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300 transition-colors shrink-0"
-            >
-              Open Feedback Form &rarr;
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
-            <div>
-              <span className="font-semibold text-slate-400 uppercase tracking-wider block">Official Inquiries</span>
-              <p className="mt-1 font-mono text-cyan-300">support@freelancecalcsuite.online</p>
-            </div>
-            <div>
-              <span className="font-semibold text-slate-400 uppercase tracking-wider block">Location</span>
-              <p className="mt-1">Ahmedabad, GJ, India<br /><span className="text-slate-500">Remote &amp; Global Operations</span></p>
-            </div>
-            <div>
-              <span className="font-semibold text-slate-400 uppercase tracking-wider block">Typical Turnaround</span>
-              <p className="mt-1">Within 24–48 business hours for tax calculation inquiries and bug reports.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Privacy Commitment */}
-        <section className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 space-y-3">
-          <h2 className="text-lg font-bold text-white">Client-Side Privacy Architecture</h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            We believe your financial data belongs to you. All slider inputs, revenue figures, and calculation metrics are processed 100% locally in your web browser using client-side JavaScript. We do not store, log, or transmit your individual calculations to backend servers.
-          </p>
-        </section>
-
-        {/* Back Link */}
         <div className="border-t border-white/10 pt-6 flex justify-between items-center text-xs">
           <Link href="/" className="text-cyan-400 hover:text-cyan-300 font-semibold">&larr; Return to Calculator Suite</Link>
-          <Link href="/contact" className="text-slate-400 hover:text-white font-semibold">Have questions? Contact our team &rarr;</Link>
+          <Link href="/contact" className="text-slate-400 hover:text-white font-semibold">Contact Support &rarr;</Link>
         </div>
-
       </div>
     </div>
   );

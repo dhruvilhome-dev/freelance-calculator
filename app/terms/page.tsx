@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Freelance Tax Calculator Suite',
+  title: 'Terms of Service',
   description: 'Terms and conditions governing the use of our freelance financial calculators.',
   alternates: {
     canonical: 'https://www.freelancecalcsuite.online/terms',

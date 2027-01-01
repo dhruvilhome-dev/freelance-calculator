@@ -7,12 +7,16 @@ import type {
   MarginResult,
   TaxBreakdownResult,
   TaxInputPayload,
+  TaxYear,
 } from "../../types/financial";
 import {
   calculateTargetHourlyRate,
   estimateProjectMargin,
   estimateSelfEmploymentTax,
 } from "../../utils/math/freelanceCalculators";
+import { getStateTaxRule, US_STATES_TAX_DATA } from "../../utils/data/stateTaxData";
+import { TAX_YEAR_CONFIGS } from "../../utils/data/taxConstants";
+import SidebarAdSlot from "../monetization/SidebarAdSlot";
 
 interface SliderInputProps {
   label: string;
@@ -78,13 +82,13 @@ const SliderInput = memo(function SliderInput({
           ) : null}
           <input
             aria-label={label}
-            className={`theme-input h-10 w-28 rounded-xl border border-slate-700 bg-slate-950 px-3 text-right text-sm font-semibold text-slate-100 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10 ${prefix ? "pl-7" : ""} ${suffix ? "pr-9" : ""}`}
+            className={`theme-input h-10 w-32 rounded-xl border border-slate-700 bg-slate-950 px-3 text-right text-sm font-semibold tabular-nums text-slate-100 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10 ${prefix ? "pl-7" : ""} ${suffix ? "pr-9" : ""}`}
             inputMode="decimal"
             min={min}
             max={max}
-            step={step}
+            step="any"
             type="number"
-            value={value}
+            value={String(value)}
             onChange={updateFromInput}
           />
           {suffix ? (
@@ -125,10 +129,12 @@ const SliderInput = memo(function SliderInput({
 
 function MetricCard({
   label,
+  sublabel,
   value,
   tone = "default",
 }: {
   label: string;
+  sublabel?: string;
   value: string;
   tone?: "default" | "positive" | "negative";
 }) {
@@ -144,6 +150,9 @@ function MetricCard({
       <p className={`mt-2 text-2xl font-bold tracking-tight ${valueColor}`}>
         {value}
       </p>
+      {sublabel ? (
+        <p className="mt-1 text-[11px] text-slate-500">{sublabel}</p>
+      ) : null}
     </div>
   );
 }
@@ -167,8 +176,13 @@ export interface TaxCalculatorSuiteProps {
   initialWeeksWorked?: number;
   initialFilingStatus?: FilingStatus;
   initialStateTaxRate?: number;
+  initialStateCode?: string;
+  initialTaxYear?: TaxYear;
   initialProjectFee?: number;
   initialDirectCosts?: number;
+  headingLevel?: "h1" | "h2";
+  showSidebar?: boolean;
+  afterCalculator?: import("react").ReactNode;
 }
 
 export default function TaxCalculatorSuite({
@@ -179,8 +193,13 @@ export default function TaxCalculatorSuite({
   initialWeeksWorked = 48,
   initialFilingStatus = "single",
   initialStateTaxRate = 0,
+  initialStateCode = "NONE",
+  initialTaxYear = 2026,
   initialProjectFee = 5_000,
   initialDirectCosts = 1_500,
+  headingLevel = "h1",
+  showSidebar = false,
+  afterCalculator,
 }: TaxCalculatorSuiteProps = {}) {
   const [grossRevenue, setGrossRevenue] = useState(initialGrossRevenue);
   const [expenses, setExpenses] = useState(initialExpenses);
@@ -188,19 +207,27 @@ export default function TaxCalculatorSuite({
   const [billableHours, setBillableHours] = useState(initialBillableHours);
   const [weeksWorked, setWeeksWorked] = useState(initialWeeksWorked);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>(initialFilingStatus);
-  const [stateTaxRate, setStateTaxRate] = useState(initialStateTaxRate);
+  const [stateCode, setStateCode] = useState(initialStateCode);
+  const [taxYear, setTaxYear] = useState<TaxYear>(initialTaxYear);
   const [projectFee, setProjectFee] = useState(initialProjectFee);
   const [directCosts, setDirectCosts] = useState(initialDirectCosts);
   const [copied, setCopied] = useState(false);
+
+  const selectedStateRule = useMemo(() => getStateTaxRule(stateCode), [stateCode]);
+  const effectiveFallbackRate = selectedStateRule
+    ? selectedStateRule.flatOrSummaryRate
+    : initialStateTaxRate;
 
   const taxPayload: TaxInputPayload = useMemo(
     () => ({
       grossIncome: grossRevenue,
       businessExpenses: expenses,
       filingStatus,
-      stateTaxRate,
+      stateTaxRate: effectiveFallbackRate,
+      stateCode,
+      taxYear,
     }),
-    [expenses, filingStatus, grossRevenue, stateTaxRate],
+    [effectiveFallbackRate, expenses, filingStatus, grossRevenue, stateCode, taxYear],
   );
 
   const taxBreakdown: TaxBreakdownResult = useMemo(
@@ -216,14 +243,18 @@ export default function TaxCalculatorSuite({
         billableHoursPerWeek: billableHours,
         weeksOff: 52 - weeksWorked,
         filingStatus,
-        stateTaxRate,
+        stateTaxRate: effectiveFallbackRate,
+        stateCode,
+        taxYear,
       }),
     [
       billableHours,
       desiredTakeHome,
+      effectiveFallbackRate,
       expenses,
       filingStatus,
-      stateTaxRate,
+      stateCode,
+      taxYear,
       weeksWorked,
     ],
   );
@@ -252,22 +283,30 @@ export default function TaxCalculatorSuite({
   const netTone = taxBreakdown.netProfit >= 0 ? "positive" : "negative";
   const marginTone =
     projectMargin.grossMarginAmount >= 0 ? "positive" : "negative";
-  const quarterlyTax = taxBreakdown.totalTax / 4;
+  const roundedSETax = Math.round(taxBreakdown.selfEmploymentTax);
+  const roundedAdditionalMedicareTax = Math.round(taxBreakdown.additionalMedicareTax);
+  const roundedFederalTax = Math.round(taxBreakdown.estimatedFederalTax);
+  const roundedStateTax = Math.round(taxBreakdown.estimatedStateTax);
+  const displayedTotalTax =
+    roundedSETax + roundedAdditionalMedicareTax + roundedFederalTax + roundedStateTax;
+  const quarterlyTax = Math.round(displayedTotalTax / 4);
 
   const copySummary = () => {
     const text = [
-      `📊 Freelance Tax & Rate Summary (2025–2026)`,
+      `📊 Freelance Tax & Rate Summary (${taxYear} Tax Year)`,
+      `• Filing Status: ${filingStatus === "married" ? "Married Filing Jointly" : "Single"} | State: ${selectedStateRule?.name ?? "None"}`,
       `• Annual Gross Revenue: ${currency.format(grossRevenue)}`,
       `• Business Overhead: ${currency.format(expenses)}`,
       `• Net Profit (Sched C): ${currency.format(taxBreakdown.netProfit)}`,
-      `• Total Estimated Tax: ${currency.format(taxBreakdown.totalTax)}`,
-      `  - Self-Employment Tax (SECA): ${currency.format(taxBreakdown.selfEmploymentTax)}`,
-      `  - Federal Income Tax: ${currency.format(taxBreakdown.estimatedFederalTax)}`,
-      stateTaxRate > 0 ? `  - State Income Tax: ${currency.format(taxBreakdown.estimatedStateTax)}` : null,
+      `• Total Estimated Tax: ${currency.format(displayedTotalTax)}`,
+      `  - Self-Employment Tax (SECA): ${currency.format(roundedSETax)}`,
+      roundedAdditionalMedicareTax > 0 ? `  - Additional Medicare Tax: ${currency.format(roundedAdditionalMedicareTax)}` : null,
+      `  - Federal Income Tax: ${currency.format(roundedFederalTax)}`,
+      roundedStateTax > 0 ? `  - State Income Tax: ${currency.format(roundedStateTax)}` : null,
       `• Quarterly 1040-ES Installment: ${currency.format(quarterlyTax)} / quarter (4x/yr)`,
       `• Desired Take-Home: ${currency.format(desiredTakeHome)}`,
       `• Recommended Minimum Hourly Rate: ${hourlyRateResult.minimumHourlyRate ? currency.format(hourlyRateResult.minimumHourlyRate) + '/hr' : 'N/A'} (${billableHours} hrs/wk, ${weeksWorked} wks/yr)`,
-      `\nModeled with Freelance Tax Suite (https://www.freelancecalcsuite.online)`
+      `\nModeled with Freelance Calc Suite (https://www.freelancecalcsuite.online)`
     ].filter(Boolean).join('\n');
 
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -278,17 +317,20 @@ export default function TaxCalculatorSuite({
     }
   };
 
-  return (
-    <section className="calculator-shell mx-auto w-full max-w-6xl">
+  const HeadingTag = headingLevel;
+  const yearCfg = TAX_YEAR_CONFIGS[taxYear];
+
+  const calculatorContent = (
+    <section className={`calculator-shell mx-auto w-full ${showSidebar ? "min-w-0" : "max-w-6xl"}`}>
       <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-            2025–2026 U.S. freelance estimator
+            {taxYear} U.S. freelance estimator ({yearCfg.revProcCitation})
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <HeadingTag className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Know your number. Price with confidence.
-          </h1>
+          </HeadingTag>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
             Model take-home pay, tax exposure, billable capacity, and project
             margin in one focused workspace.
@@ -353,8 +395,8 @@ export default function TaxCalculatorSuite({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
-        <div className="space-y-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(290px,0.75fr)]">
+        <div className="min-w-0 space-y-6">
           <div className="theme-card rounded-3xl border border-white/10 bg-slate-900/80 p-5 shadow-2xl shadow-slate-950/30 backdrop-blur sm:p-7">
             <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
               <div>
@@ -365,7 +407,25 @@ export default function TaxCalculatorSuite({
                   A high-level estimate, not a filed tax return.
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-3 sm:flex">
+              <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+                <select
+                  aria-label="Tax year"
+                  className="theme-input h-10 appearance-none pr-8 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm font-semibold text-slate-200 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "right 0.75rem center",
+                    backgroundSize: "1rem",
+                  }}
+                  value={taxYear}
+                  onChange={(event) =>
+                    setTaxYear(Number(event.target.value) as TaxYear)
+                  }
+                >
+                  <option value={2026}>2026 (Filing in 2027)</option>
+                  <option value={2027}>2027 (Rate Planning)</option>
+                  <option value={2025}>2025 (Prior Year)</option>
+                </select>
                 <select
                   aria-label="Filing status"
                   className="theme-input h-10 appearance-none pr-8 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm font-semibold text-slate-200 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
@@ -384,25 +444,30 @@ export default function TaxCalculatorSuite({
                   <option value="married">Married jointly</option>
                 </select>
                 <select
-                  aria-label="State tax rate"
-                  className="theme-input h-10 appearance-none pr-10 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm font-semibold text-slate-200 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
+                  aria-label="State tax jurisdiction"
+                  className="theme-input h-10 max-w-full sm:max-w-[13rem] appearance-none pr-9 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm font-semibold text-slate-200 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
                     backgroundRepeat: "no-repeat",
                     backgroundPosition: "right 0.75rem center",
                     backgroundSize: "1rem",
                   }}
-                  value={stateTaxRate}
-                  onChange={(event) =>
-                    setStateTaxRate(Number(event.target.value))
-                  }
+                  value={stateCode}
+                  onChange={(event) => setStateCode(event.target.value)}
                 >
-                  <option value={0}>No state tax</option>
-                  <option value={0.05}>Estimated state · 5%</option>
-                  <option value={0.08}>Estimated state · 8%</option>
+                  {US_STATES_TAX_DATA.map((st) => (
+                    <option key={st.code} value={st.code}>
+                      {st.name}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
+            {selectedStateRule?.notes ? (
+              <p className="mt-3 text-xs text-slate-400">
+                <span className="font-semibold text-cyan-400">State model:</span> {selectedStateRule.notes}
+              </p>
+            ) : null}
 
             <div className="mt-7 space-y-8">
               <SliderInput
@@ -509,7 +574,7 @@ export default function TaxCalculatorSuite({
                 value={directCosts}
                 min={0}
                 max={50_000}
-                step={250}
+                step={50}
                 prefix="$"
                 onChange={setDirectCosts}
               />
@@ -526,6 +591,9 @@ export default function TaxCalculatorSuite({
             <div className="mt-5 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 p-5 text-slate-950 shadow-lg shadow-cyan-950/40">
               <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-900/70">
                 Recommended minimum rate
+              </span>
+              <span className="mt-0.5 block text-[11px] font-semibold text-slate-900/75">
+                for take-home goal
               </span>
               <div className="mt-2 flex items-end gap-2">
                 <span className="text-5xl font-black tracking-tight">
@@ -552,6 +620,7 @@ export default function TaxCalculatorSuite({
               />
               <MetricCard
                 label="Effective rate"
+                sublabel="at current revenue"
                 value={
                   currentEffectiveRate === null
                     ? "—"
@@ -571,28 +640,28 @@ export default function TaxCalculatorSuite({
                   </p>
                 </div>
                 <p className="text-2xl font-bold tracking-tight text-rose-400">
-                  {currency.format(taxBreakdown.totalTax)}
+                  {currency.format(displayedTotalTax)}
                 </p>
               </div>
               <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
                 <TaxLine
                   label="Self-employment tax"
-                  value={taxBreakdown.selfEmploymentTax}
+                  value={roundedSETax}
                 />
-                {taxBreakdown.additionalMedicareTax > 0 ? (
+                {roundedAdditionalMedicareTax > 0 ? (
                   <TaxLine
                     label="Additional Medicare"
-                    value={taxBreakdown.additionalMedicareTax}
+                    value={roundedAdditionalMedicareTax}
                   />
                 ) : null}
                 <TaxLine
                   label="Federal income tax"
-                  value={taxBreakdown.estimatedFederalTax}
+                  value={roundedFederalTax}
                 />
-                {stateTaxRate > 0 ? (
+                {roundedStateTax > 0 ? (
                   <TaxLine
-                    label="Estimated state tax"
-                    value={taxBreakdown.estimatedStateTax}
+                    label={`Estimated state tax (${selectedStateRule?.code ?? "State"})`}
+                    value={roundedStateTax}
                   />
                 ) : null}
               </div>
@@ -653,13 +722,36 @@ export default function TaxCalculatorSuite({
             </button>
 
             <p className="mt-4 text-xs leading-5 text-slate-500">
-              Uses 2025–2026 federal brackets and a simplified QBI estimate. It
-              excludes credits, itemized deductions, capital gains, and
-              high-income QBI limitations.
+              Uses {taxYear} federal brackets (Std Ded. {currency.format(yearCfg.standardDeduction[filingStatus])}, SS cap {currency.format(yearCfg.socialSecurityWageBase)}) and a simplified QBI estimate. {yearCfg.qbiNote} Excludes credits, itemized deductions, capital gains, and high-income QBI limitations. Total tax reflects the sum of rounded component rows.
             </p>
           </div>
         </aside>
       </div>
     </section>
+  );
+
+  if (!showSidebar) {
+    return calculatorContent;
+  }
+
+  return (
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 xl:flex-row xl:items-start">
+      <div className="min-w-0 flex-1">
+        {calculatorContent}
+        <details className="mt-6 rounded-3xl border border-white/10 bg-slate-900/60 p-4 xl:hidden">
+          <summary className="cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center justify-between">
+            <span>{taxYear} Tax Deadlines &amp; Strategy Checklist</span>
+            <span className="text-[11px] font-semibold text-slate-400">Tap to expand</span>
+          </summary>
+          <div className="mt-4">
+            <SidebarAdSlot taxYear={taxYear} />
+          </div>
+        </details>
+        {afterCalculator}
+      </div>
+      <aside className="hidden w-full shrink-0 xl:block xl:w-80">
+        <SidebarAdSlot taxYear={taxYear} />
+      </aside>
+    </div>
   );
 }

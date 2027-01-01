@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Financial Disclaimer | Freelance Tax Calculator Suite',
+  title: 'Financial Disclaimer',
   description: 'Legal disclaimer regarding estimation accuracy, tax advice, and calculation boundaries.',
   alternates: {
     canonical: 'https://www.freelancecalcsuite.online/disclaimer',

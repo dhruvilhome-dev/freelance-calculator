@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthorBio from "../../../components/AuthorBio";
 
 export const metadata: Metadata = {
-  title: "Self-Employed Health Insurance Deduction: The Complete Freelancer Guide (2025–2026)",
+  title: "Self-Employed Health Insurance Deduction: The Complete Freelancer Guide (2026–2027)",
   description: "How freelancers and 1099 contractors can deduct 100% of health, dental, and vision insurance premiums on Form 1040 — eligibility rules, limitations, and impact on AGI.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/guides/freelance-health-insurance-deduction",
@@ -24,10 +24,10 @@ export default function FreelanceHealthInsuranceGuidePage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-06-01T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -85,12 +85,12 @@ export default function FreelanceHealthInsuranceGuidePage() {
             <span>Healthcare &amp; Tax Deductions</span>
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Self-Employed Health Insurance Deduction: 100% Write-Off Guide (2025–2026)
+            Self-Employed Health Insurance Deduction: 100% Write-Off Guide (2026 &amp; 2027)
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS IRC §162(l) &amp; Form 1040 Schedule 1</span>
             <span>&bull;</span>
@@ -122,7 +122,7 @@ export default function FreelanceHealthInsuranceGuidePage() {
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4 space-y-2">
                 <span className="font-bold text-white block">You Still Get the Standard Deduction</span>
                 <p className="text-slate-400">
-                  Because this is an adjustment to gross income, you can claim 100% of your insurance premiums AND still take the full Standard Deduction ($15,000 Single / $30,000 Married Jointly in 2025–2026).
+                  Because this is an adjustment to gross income, you can claim 100% of your insurance premiums AND still take the full Standard Deduction (<strong>$16,100 Single / $32,200 MFJ in 2026</strong>; <strong>$16,600 Single / $33,200 MFJ in 2027</strong>).
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4 space-y-2">
@@ -192,22 +192,22 @@ export default function FreelanceHealthInsuranceGuidePage() {
               <p className="text-cyan-300 font-bold">Tax Breakdown Without Deduction:</p>
               <p>• Net Schedule C Profit: $95,000</p>
               <p>• Deductible Half SE Tax (IRC §164(f)): -$6,712</p>
-              <p>• Standard Deduction (2025–2026): -$15,000</p>
-              <p>• Taxable Federal Income: $73,288</p>
-              <p>• Federal Income Tax (22% marginal tier): ~$10,810</p>
+              <p>• Standard Deduction (2026 Single): -$16,100</p>
+              <p>• Taxable Federal Income: $72,188</p>
+              <p>• Federal Income Tax (22% marginal tier): ~$10,561</p>
               <div className="my-3 border-t border-white/10" />
               <p className="text-emerald-300 font-bold">Tax Breakdown With Section 162(l) Deduction:</p>
               <p>• Health Insurance Adjustment (Schedule 1, Line 17): -$6,600</p>
-              <p>• Adjusted Taxable Federal Income: $66,688</p>
-              <p>• Federal Income Tax: ~$9,358</p>
+              <p>• Adjusted Taxable Federal Income: $65,588</p>
+              <p>• Federal Income Tax: ~$9,109</p>
               <p className="text-emerald-400 font-bold mt-2">Net Cash Tax Savings: $1,452 in Federal Tax + State Tax Savings (e.g. ~$400+ in CA/NY)</p>
             </div>
           </section>
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
-            irsCitations="IRS IRC §162(l), Form 1040 Schedule 1 & Pub 535"
+            lastUpdated="2026 & 2027 Tax Years"
+            irsCitations="IRS IRC §162(l), Form 1040 Schedule 1 Instructions & Form 7206"
           />
 
           {/* Bottom Action */}

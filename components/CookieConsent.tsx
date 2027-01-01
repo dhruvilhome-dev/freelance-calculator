@@ -1,80 +1,96 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 const CONSENT_KEY = "fcs-cookie-consent";
 
 type ConsentState = "granted" | "denied" | null;
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function pushGoogleConsentUpdate(state: "granted" | "denied") {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      analytics_storage: state,
+    });
+  }
+}
+
 export default function CookieConsent() {
-  const [consent, setConsent] = useState<ConsentState>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_KEY) as ConsentState | null;
-    if (stored === "granted" || stored === "denied") {
-      setConsent(stored);
-    } else {
-      // Show banner after a short delay so it doesn't flash on first paint
+    try {
+      const stored = localStorage.getItem(CONSENT_KEY) as ConsentState | null;
+      if (stored === "granted" || stored === "denied") {
+        pushGoogleConsentUpdate(stored);
+      } else {
+        const t = setTimeout(() => setVisible(true), 800);
+        return () => clearTimeout(t);
+      }
+    } catch {
       const t = setTimeout(() => setVisible(true), 800);
       return () => clearTimeout(t);
     }
   }, []);
 
-  const handleAccept = () => {
-    localStorage.setItem(CONSENT_KEY, "granted");
-    setConsent("granted");
+  const handleChoice = (choice: "granted" | "denied") => {
+    try {
+      localStorage.setItem(CONSENT_KEY, choice);
+    } catch {
+      // Ignore storage failures in private browsing
+    }
+    pushGoogleConsentUpdate(choice);
     setVisible(false);
   };
 
-  const handleDecline = () => {
-    localStorage.setItem(CONSENT_KEY, "denied");
-    setConsent("denied");
-    setVisible(false);
-  };
+  if (!visible) return null;
 
   return (
-    <>
-      {/* Cookie Banner */}
-      {visible && (
-        <div
-          role="dialog"
-          aria-modal="false"
-          aria-label="Cookie consent"
-          className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-slate-950/95 backdrop-blur-md px-4 py-5 shadow-2xl"
-        >
-          <div className="mx-auto flex max-w-5xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5 flex-1">
-              <p className="text-xs font-bold text-white">
-                We value your privacy &amp; transparency
-              </p>
-              <p className="text-[11px] leading-relaxed text-slate-400 max-w-2xl">
-                We use cookies to analyze site traffic, improve user experience, and ensure essential site functionality. By clicking{" "}
-                <strong className="text-slate-200">&ldquo;Accept All&rdquo;</strong>, you consent to our use of cookies in accordance with our{" "}
-                <a href="/privacy" className="text-cyan-400 underline hover:text-cyan-300">
-                  Privacy Policy
-                </a>. All calculator inputs and financial numbers remain strictly client-side and are never stored on external servers.
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <button
-                type="button"
-                onClick={handleDecline}
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-colors"
-              >
-                Decline
-              </button>
-              <button
-                type="button"
-                onClick={handleAccept}
-                className="rounded-xl bg-cyan-400 px-5 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300 transition-colors shadow-lg shadow-cyan-950/40"
-              >
-                Accept All Cookies
-              </button>
-            </div>
-          </div>
+    <div
+      role="dialog"
+      aria-modal="false"
+      aria-label="Cookie and advertising privacy preferences"
+      className="cookie-banner fixed bottom-16 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xl z-50 rounded-2xl border border-white/10 bg-slate-950/95 backdrop-blur-md p-4 sm:p-5 shadow-2xl"
+    >
+      <div className="space-y-3">
+        <div className="space-y-1.5">
+          <p className="text-xs font-bold text-white">
+            Privacy &amp; Cookie Preferences
+          </p>
+          <p className="text-[11px] leading-relaxed text-slate-400">
+            We use cookies for aggregate analytics and advertising via Google AdSense. All calculator inputs remain strictly in your browser. See our{" "}
+            <Link href="/privacy" className="text-cyan-400 underline hover:text-cyan-300">
+              Privacy Policy
+            </Link>{" "}
+            for details.
+          </p>
         </div>
-      )}
-    </>
+        <div className="flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onClick={() => handleChoice("denied")}
+            className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-colors"
+          >
+            Essential Only
+          </button>
+          <button
+            type="button"
+            onClick={() => handleChoice("granted")}
+            className="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300 transition-colors shadow-lg shadow-cyan-950/30"
+          >
+            Accept All
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

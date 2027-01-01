@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthorBio from "../../../components/AuthorBio";
 
 export const metadata: Metadata = {
-  title: "Quarterly Estimated Taxes for Freelancers: The 2025–2026 IRS 1040-ES Guide",
+  title: "Quarterly Estimated Taxes for Freelancers: The 2026 & 2027 IRS 1040-ES Guide",
   description: "Everything freelancers need to know about quarterly estimated taxes: 1040-ES calculation methods, safe harbor rules, penalties, and payment calendars.",
   alternates: {
     canonical: "https://www.freelancecalcsuite.online/guides/quarterly-estimated-taxes",
@@ -14,7 +14,7 @@ export default function QuarterlyTaxesGuidePage() {
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Quarterly Estimated Taxes for Freelancers: The 2025–2026 IRS 1040-ES Guide",
+    headline: "Quarterly Estimated Taxes for Freelancers: The 2026 & 2027 IRS 1040-ES Guide",
     description: "A complete step-by-step guide to calculating, budgeting, and paying IRS quarterly estimated taxes for 1099 independent contractors.",
     author: {
       "@type": "Person",
@@ -24,10 +24,10 @@ export default function QuarterlyTaxesGuidePage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-01-15T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -87,9 +87,9 @@ export default function QuarterlyTaxesGuidePage() {
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
-            <span>Updated for 2025–2026 IRS Rules</span>
+            <span>Updated for 2026 &amp; 2027 IRS Rules</span>
             <span>&bull;</span>
             <span>9 min read</span>
           </div>
@@ -148,7 +148,7 @@ export default function QuarterlyTaxesGuidePage() {
               </table>
             </div>
             <p className="text-[11px] text-slate-500 italic">
-              * Note: If any deadline falls on a Saturday, Sunday, or legal federal holiday, the payment is due on the next business day.
+              * Note: If any deadline falls on a Saturday, Sunday, or legal federal holiday, the payment is due on the next business day. Next upcoming installment: <strong>Q4 2026 on Fri, Jan 15, 2027</strong>. Full 2027 schedule: <strong>Thu, Apr 15, 2027</strong> (Q1), <strong>Tue, Jun 15, 2027</strong> (Q2), <strong>Wed, Sep 15, 2027</strong> (Q3), and <strong>Tue, Jan 18, 2028</strong> (Q4, shifted past weekend + MLK Jr. Day).
             </p>
           </section>
 
@@ -178,7 +178,7 @@ export default function QuarterlyTaxesGuidePage() {
           <section className="rounded-3xl border border-emerald-500/20 bg-emerald-950/20 p-6 sm:p-8 space-y-4">
             <h2 className="text-xl font-bold text-emerald-300">IRS Safe Harbor Rules: How to Avoid Underpayment Penalties</h2>
             <p className="text-sm text-slate-300">
-              The IRS imposes statutory interest penalties (under IRC Section 6654) if you do not pay enough tax throughout the year. Fortunately, you can achieve <strong>100% penalty immunity</strong> by qualifying under the IRS Safe Harbor provisions:
+              The IRS imposes statutory interest penalties (under IRC Section 6654) if you do not pay enough tax throughout the year. Fortunately, you can obtain <strong>safe harbor protection against federal underpayment penalties</strong> by meeting IRS Safe Harbor provisions:
             </p>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
               <li className="flex items-start gap-2">
@@ -199,7 +199,7 @@ export default function QuarterlyTaxesGuidePage() {
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-white sm:text-2xl">How to Submit Your Quarterly Payments Online</h2>
             <p>
-              You do not need to mail paper paper vouchers. The IRS provides fast, free, secure electronic payment portals:
+              You do not need to mail paper vouchers. The IRS provides fast, free, secure electronic payment portals:
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-300">
               <li><strong>IRS Direct Pay (directpay.irs.gov):</strong> Free bank account (ACH) transfer. Select reason &ldquo;Estimated Tax&rdquo;, apply to &ldquo;1040ES&rdquo;, and select the current tax year. No account registration needed.</li>
@@ -210,7 +210,7 @@ export default function QuarterlyTaxesGuidePage() {
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
+            lastUpdated="2026 & 2027 Tax Years"
             irsCitations="IRS Form 1040-ES, Publication 505 & IRC §6654"
           />
 

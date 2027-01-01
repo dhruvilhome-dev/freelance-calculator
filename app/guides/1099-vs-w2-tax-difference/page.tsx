@@ -24,10 +24,10 @@ export default function W2vs1099GuidePage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-03-05T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -87,7 +87,7 @@ export default function W2vs1099GuidePage() {
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>1099 Pricing Multiplier</span>
             <span>&bull;</span>
@@ -148,7 +148,7 @@ export default function W2vs1099GuidePage() {
                   </tr>
                   <tr>
                     <td className="py-3 px-2 font-semibold text-white">Tax Deductions</td>
-                    <td className="py-3 px-2 text-slate-300">Standard deduction only (no unreimbursed expenses)</td>
+                    <td className="py-3 px-2 text-slate-300">May itemize personal deductions on Schedule A (unreimbursed employee business expenses disallowed federally)</td>
                     <td className="py-3 px-2 font-semibold text-emerald-300">Full Schedule C write-offs + 20% QBI deduction</td>
                   </tr>
                 </tbody>
@@ -209,7 +209,7 @@ export default function W2vs1099GuidePage() {
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
+            lastUpdated="2026 & 2027 Tax Years"
             irsCitations="IRC §1401 (SECA), IRC §3101 (FICA) & BLS Compensation Data"
           />
 

@@ -24,10 +24,10 @@ export default function TaxDeductionsGuidePage() {
     },
     publisher: {
       "@type": "Organization",
-      name: "Freelance Tax Suite",
+      name: "Freelance Calc Suite",
     },
-    datePublished: "2024-02-10T08:00:00+00:00",
-    dateModified: "2026-01-15T08:00:00+00:00",
+    datePublished: "2026-08-28T08:00:00+00:00",
+    dateModified: "2027-01-01T00:00:00+00:00",
   };
 
   const breadcrumbLd = {
@@ -87,7 +87,7 @@ export default function TaxDeductionsGuidePage() {
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
             <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
             <span>&bull;</span>
-            <span>Reviewed by Tax Suite Editorial</span>
+            <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS IRC §162 Compliance</span>
             <span>&bull;</span>
@@ -138,7 +138,7 @@ export default function TaxDeductionsGuidePage() {
             <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-8 space-y-3">
               <h3 className="text-lg font-bold text-cyan-300">2. Technology, Computers & Section 179 Expensing</h3>
               <p className="text-xs sm:text-sm text-slate-300">
-                Laptops, desktop workstations, secondary 4K monitors, external backup SSDs, iPads, cameras, microphones, and office furniture (standing desks, ergonomic Herman Miller chairs) can be 100% written off in the year of purchase rather than depreciated over 5 to 7 years using the <strong>Section 179 election</strong> or the <strong>De Minimis Safe Harbor</strong> (for tangible property under $2,500 per invoice).
+                Laptops, desktop workstations, secondary 4K monitors, external backup SSDs, iPads, cameras, microphones, and office furniture (standing desks, ergonomic chairs) can be 100% written off in the year of purchase rather than depreciated over 5 to 7 years using the <strong>Section 179 election</strong> (cap: <strong>$2,560,000 in 2026</strong> / <strong>$2,640,000 in 2027</strong>; Heavy SUV cap: <strong>$32,000 / $33,100</strong>; phase-out starts at $4.09M / $4.23M) or the <strong>De Minimis Safe Harbor</strong> (for tangible property under $2,500 per invoice).
               </p>
             </div>
 
@@ -170,7 +170,7 @@ export default function TaxDeductionsGuidePage() {
             <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-8 space-y-3">
               <h3 className="text-lg font-bold text-cyan-300">5. Vehicle & Business Mileage</h3>
               <p className="text-xs sm:text-sm text-slate-300">
-                Driving to meet clients, travel between client project sites, purchase equipment, or visit the post office for business is deductible. For 2025–2026, the IRS standard mileage rate is <strong>70 cents per mile</strong>. Maintain an automatic GPS mileage log (using apps like MileIQ) detailing date, destination, business purpose, and total miles.
+                Driving to meet clients, travel between client project sites, purchase equipment, or visit the post office for business is deductible. IRS standard business mileage rates are <strong>76.5¢/mile in 2027</strong> (Notice 2027-2), <strong>72.5¢/mile Jan–Jun 2026</strong> / <strong>76.0¢/mile Jul–Dec 2026</strong> (Notice 2026-10 &amp; Ann. 2026-11), and <strong>70.0¢/mile in 2025</strong>. Maintain an automatic GPS mileage log detailing date, destination, business purpose, and total miles.
               </p>
             </div>
 
@@ -181,8 +181,8 @@ export default function TaxDeductionsGuidePage() {
                 Self-employed retirement accounts offer the highest tax shelter available to independent workers:
               </p>
               <ul className="space-y-2 text-xs text-slate-300 pt-2">
-                <li>&bull; <strong>Solo 401(k):</strong> Contribute up to $23,500 as employee elective deferral PLUS up to 20% of net self-employment earnings as employer profit sharing, up to a $70,000 limit in 2025–2026.</li>
-                <li>&bull; <strong>SEP IRA:</strong> Contribute up to 20% of net self-employment income (capped at $70,000). Highly flexible with no annual filing requirements until account values exceed $250,000.</li>
+                <li>&bull; <strong>Solo 401(k):</strong> Employee elective deferral up to <strong>$24,500 (2026)</strong> / <strong>$25,500 (2027)</strong> PLUS up to 20% of net self-employment earnings as employer profit sharing, capped at <strong>$72,000 (2026)</strong> / <strong>$75,000 (2027)</strong> (excl. age 50+ catch-up).</li>
+                <li>&bull; <strong>SEP IRA:</strong> Contribute up to 20% of net self-employment income, capped at <strong>$72,000 (2026)</strong> / <strong>$75,000 (2027)</strong>. Highly flexible with no annual filing requirements until account values exceed $250,000.</li>
               </ul>
             </div>
 
@@ -201,8 +201,8 @@ export default function TaxDeductionsGuidePage() {
 
           {/* E-E-A-T Editorial Verification */}
           <AuthorBio
-            lastUpdated="2025–2026 Tax Year"
-            irsCitations="IRS IRC §162, §179, §280A & Publication 535"
+            lastUpdated="2026 & 2027 Tax Years"
+            irsCitations="IRS IRC §162, §179, §280A, Pub. 334 (Ch. 8), Pub. 463, Pub. 946 & Guide to Business Expense Resources"
           />
 
           {/* Bottom Callout */}
