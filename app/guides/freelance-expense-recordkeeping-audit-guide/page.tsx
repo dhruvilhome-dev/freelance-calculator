@@ -19,9 +19,8 @@ export default function AuditRecordkeepingGuidePage() {
     description:
       "Practical IRS recordkeeping compliance guide covering IRC §6001, receipt retention timelines, mileage logs, and Schedule C documentation.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Software Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: { "@type": "Organization", name: "Freelance Calc Suite" },
@@ -52,8 +51,6 @@ export default function AuditRecordkeepingGuidePage() {
             IRS Recordkeeping, Receipt Retention &amp; Schedule C Audit-Proofing Guide
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Updated December 2026 (IRS Pub. 583 &amp; IRC §6001)</span>
             <span>&bull;</span>
             <span>10 min read</span>

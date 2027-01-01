@@ -19,9 +19,8 @@ export default function DualW2And1099GuidePage() {
     description:
       "Step-by-step guide for professionals earning both W-2 employee wages and 1099 freelance consulting income.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Software Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: {
@@ -55,8 +54,6 @@ export default function DualW2And1099GuidePage() {
             Dual W-2 + 1099 Income: How Side-Freelancing Interacts With Your Day-Job Taxes
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Updated January 2027 (2026 &amp; 2027 IRS Rules)</span>
             <span>&bull;</span>
             <span>10 min read</span>

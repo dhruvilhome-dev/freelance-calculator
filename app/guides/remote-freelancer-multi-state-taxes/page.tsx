@@ -19,9 +19,8 @@ export default function MultiStateRemoteGuidePage() {
     description:
       "Guide to state tax residency, nonresident sourcing rules, and multi-state compliance for remote US freelancers and traveling contractors.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Software Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: { "@type": "Organization", name: "Freelance Calc Suite" },
@@ -52,8 +51,6 @@ export default function MultiStateRemoteGuidePage() {
             Remote Freelancers &amp; Multi-State Tax Rules: Domicile, Nexus &amp; Avoiding Double Tax
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Updated December 2026</span>
             <span>&bull;</span>
             <span>10 min read</span>

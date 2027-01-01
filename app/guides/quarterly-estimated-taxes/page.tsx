@@ -17,9 +17,8 @@ export default function QuarterlyTaxesGuidePage() {
     headline: "Quarterly Estimated Taxes for Freelancers: The 2026 & 2027 IRS 1040-ES Guide",
     description: "A complete step-by-step guide to calculating, budgeting, and paying IRS quarterly estimated taxes for 1099 independent contractors.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Lead Financial Modeling Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: {
@@ -85,8 +84,6 @@ export default function QuarterlyTaxesGuidePage() {
             Quarterly Estimated Taxes for Freelancers: The Definitive 1040-ES Guide
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>Updated for 2026 &amp; 2027 IRS Rules</span>

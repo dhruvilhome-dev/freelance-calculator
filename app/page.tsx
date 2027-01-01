@@ -72,9 +72,8 @@ export default function Home() {
       "priceCurrency": "USD"
     },
     "author": {
-      "@type": "Person",
-      "name": "Dhruvil Patel",
-      "jobTitle": "Founder & Lead Software Engineer"
+      "@type": "Organization",
+      "name": "Freelance Calculator Suite"
     },
     "description": "Comprehensive financial modeling suite for 1099 contractors, solo professionals, and freelancers to estimate tax exposure, calculate hourly rates, and check project margins."
   };

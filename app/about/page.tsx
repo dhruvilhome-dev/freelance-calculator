@@ -19,14 +19,9 @@ export default function AboutPage() {
     description:
       "Mathematical calculation methodology, official IRS/SSA citations, and authorship details for Freelance Calc Suite.",
     mainEntity: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Software Engineer",
-      worksFor: {
-        "@type": "Organization",
-        name: "Freelance Calc Suite",
-        url: "https://www.freelancecalcsuite.online",
-      },
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
+      url: "https://www.freelancecalcsuite.online",
     },
   };
 
@@ -163,41 +158,6 @@ export default function AboutPage() {
                   </a>
                 </li>
               </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="theme-card rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-slate-900 to-slate-950 p-6 sm:p-8 space-y-5">
-          <div className="flex flex-col sm:flex-row items-start gap-6">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-2xl font-black text-slate-950 shadow-lg shadow-cyan-500/20">
-              DP
-            </div>
-            <div className="space-y-3">
-              <div>
-                <h2 className="text-lg font-bold text-white">Dhruvil Patel</h2>
-                <p className="text-xs font-medium text-cyan-300">
-                  Founder &amp; Software Engineer
-                </p>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Dhruvil is a full-stack software engineer who built Freelance Calc Suite as a transparent, privacy-first financial modeling tool for independent contractors. Source code and mathematical test suites are openly maintained and updated whenever IRS annual inflation adjustments are released.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-                <span>Based in Ahmedabad, Gujarat, India</span>
-                <span>&bull;</span>
-                <a href="mailto:support@freelancecalcsuite.online" className="text-cyan-400 hover:underline">
-                  support@freelancecalcsuite.online
-                </a>
-                <span>&bull;</span>
-                <a
-                  href="https://github.com/dhruvilhome-dev/freelance-calculator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cyan-400 hover:underline"
-                >
-                  GitHub Repository
-                </a>
-              </div>
             </div>
           </div>
         </section>

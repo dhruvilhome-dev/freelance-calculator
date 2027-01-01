@@ -19,9 +19,8 @@ export default function EntityComparisonGuidePage() {
     description:
       "Side-by-side structural and tax analysis for solo freelancers choosing between Sole Proprietorship, LLC, and S-Corporation taxation.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Software Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: { "@type": "Organization", name: "Freelance Calc Suite" },
@@ -52,8 +51,6 @@ export default function EntityComparisonGuidePage() {
             Sole Proprietor vs. Single-Member LLC vs. S-Corp: Which Structure Fits Your Profit?
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Updated January 2027 (2026 &amp; 2027 IRS Rules)</span>
             <span>&bull;</span>
             <span>11 min read</span>

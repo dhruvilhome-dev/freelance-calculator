@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "../components/Header";
 import { Footer } from "../components/Footer";
+import ThemeToggle from "../components/theme/ThemeToggle";
 import CookieConsent from "../components/CookieConsent";
 
 const themeBootstrapScript = `
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     "s-corp vs sole proprietor calculator",
     "schedule C tax deductions",
   ],
-  authors: [{ name: "Dhruvil Patel, Lead Software Engineer" }],
+  authors: [{ name: "Freelance Calculator Suite" }],
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -98,11 +99,10 @@ const organizationSchema = {
   logo: "https://www.freelancecalcsuite.online/icon.png",
   description:
     "Independent financial modeling platform providing IRS-referenced tax calculators, 50-state modeling, and Schedule C educational guides for 1099 freelancers.",
-  founder: {
-    "@type": "Person",
-    name: "Dhruvil Patel",
-    jobTitle: "Founder & Lead Software Engineer",
-    url: "https://www.freelancecalcsuite.online/about",
+  publisher: {
+    "@type": "Organization",
+    name: "Freelance Calculator Suite",
+    url: "https://www.freelancecalcsuite.online",
   },
   contactPoint: {
     "@type": "ContactPoint",
@@ -162,6 +162,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <ThemeToggle />
         <CookieConsent />
         <Analytics />
       </body>

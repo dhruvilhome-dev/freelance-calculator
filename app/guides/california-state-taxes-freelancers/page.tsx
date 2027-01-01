@@ -17,9 +17,8 @@ export default function CaliforniaFreelanceTaxesGuidePage() {
     headline: "California Freelance Taxes: FTB Estimated Payments, SDI & AB5 Guide",
     description: "In-depth operational tax guide for California freelancers, contractors, and solo LLCs covering Franchise Tax Board brackets, quarterly 540-ES deadlines, AB5 worker classification, and state tax optimization.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Lead Financial Modeling Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: {
@@ -88,8 +87,6 @@ export default function CaliforniaFreelanceTaxesGuidePage() {
             California Freelance Taxes: FTB, SDI, SB 122 &amp; AB5 Guide (2026 &amp; 2027)
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>CA Franchise Tax Board (FTB) &amp; EDD</span>

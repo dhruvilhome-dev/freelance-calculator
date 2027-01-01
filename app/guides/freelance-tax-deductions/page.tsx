@@ -17,9 +17,8 @@ export default function TaxDeductionsGuidePage() {
     headline: "The Ultimate Freelance Tax Deductions Checklist: Schedule C Write-Offs",
     description: "In-depth guide to maximizing tax deductions and reducing net taxable profit on IRS Form 1040 Schedule C for freelancers and 1099 contractors.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Lead Financial Modeling Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: {
@@ -85,8 +84,6 @@ export default function TaxDeductionsGuidePage() {
             The Ultimate Schedule C Tax Deductions Checklist for Freelancers
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS IRC §162 Compliance</span>

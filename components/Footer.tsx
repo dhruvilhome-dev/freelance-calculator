@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ThemeToggle from "./theme/ThemeToggle";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -82,12 +81,9 @@ export function Footer() {
           <p>
             © {currentYear} Freelance Calc Suite. All calculations and guides are for educational estimation purposes only.
           </p>
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
-            <p className="text-[11px] text-slate-600">
-              Not a CPA firm or tax advisory service. Verify filings with official IRS publications.
-            </p>
-            <ThemeToggle />
-          </div>
+          <p className="text-[11px] text-slate-600">
+            Not a CPA firm or tax advisory service. Verify filings with official IRS publications.
+          </p>
         </div>
       </div>
     </footer>

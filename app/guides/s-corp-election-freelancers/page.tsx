@@ -17,9 +17,8 @@ export default function SCorpElectionGuidePage() {
     headline: "S-Corp Election for Freelancers: How to Reduce Self-Employment Tax",
     description: "In-depth financial modeling guide explaining how an S-Corporation tax election (Form 2553) reduces SECA taxes through reasonable salary and shareholder distribution splits.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Lead Financial Modeling Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: {
@@ -88,8 +87,6 @@ export default function SCorpElectionGuidePage() {
             S-Corp Election for Freelancers: When It Saves You Money on Taxes
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS Form 2553 &amp; Reasonable Compensation</span>

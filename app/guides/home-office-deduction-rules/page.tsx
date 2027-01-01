@@ -17,9 +17,8 @@ export default function HomeOfficeDeductionGuidePage() {
     headline: "Home Office Deduction Rules for Freelancers: IRC §280A Complete Guide",
     description: "Detailed compliance guide explaining the IRS regular and exclusive use requirements, simplified $5/sq ft vs actual expense method, Form 8829 filing, and audit mitigation.",
     author: {
-      "@type": "Person",
-      name: "Dhruvil Patel",
-      jobTitle: "Founder & Lead Financial Modeling Engineer",
+      "@type": "Organization",
+      name: "Freelance Calculator Suite",
       url: "https://www.freelancecalcsuite.online/about",
     },
     publisher: {
@@ -88,8 +87,6 @@ export default function HomeOfficeDeductionGuidePage() {
             Home Office Deduction Rules: The Complete IRS IRC §280A Freelance Guide
           </h1>
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
-            <span className="text-slate-300 font-medium">By Dhruvil Patel</span>
-            <span>&bull;</span>
             <span>Educational IRS-Referenced Guide</span>
             <span>&bull;</span>
             <span>IRS Publication 587 &amp; Form 8829</span>
